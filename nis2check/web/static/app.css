@@ -135,6 +135,7 @@ form.inline { display: inline; }
 /* messages */
 .flash { padding: 12px 16px; margin-bottom: 20px; border-left: 3px solid var(--navy); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .flash.error { border-left-color: var(--red); }
+.banner { padding: 12px 16px; margin-bottom: 20px; border-left: 3px solid var(--red); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-weight: 600; }
 .flash.secret { border-left-color: var(--black); font-weight: 600; }
 .note { border-left: 3px solid var(--navy); padding: 4px 0 4px 16px; margin: 14px 0; font-size: 14px; max-width: 80ch; }
 

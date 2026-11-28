@@ -17,7 +17,9 @@ from .assessment import Assessment
 from .controls import Catalogue
 from .frameworks import DORA_SCOPE_NOTE, LEX_SPECIALIS, framework_label
 from .i18n import t
-from .jurisdictions import COUNTRY_LANGUAGE, format_citation, get_jurisdiction, question_text
+from .jurisdictions import (
+    COUNTRY_LANGUAGE, format_citation, get_jurisdiction, national_unavailable_message, question_text,
+)
 from .scoring import Finding, Result
 
 # Printed at the end of every report and of the Slovak working paper.
@@ -395,6 +397,7 @@ def render_html(
             "unverified": t("report.unverified", lang),
         },
         jurisdiction=jurisdiction,
+        national_unavailable=national_unavailable_message(getattr(assessment, "country", None)),
         lang=lang,
         deadlines=jurisdiction.upcoming_deadlines() if jurisdiction else [],
         measures=f"{label} measures",

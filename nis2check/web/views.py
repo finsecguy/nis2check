@@ -18,7 +18,7 @@ from sqlalchemy import select
 from ..assessment import ANSWER_VALUES
 from ..ciso import export_zip
 from ..frameworks import DORA_SCOPE_NOTE, framework_ids_of, framework_label, parse_frameworks
-from ..jurisdictions import COUNTRY_CODES, LANGUAGES, get_jurisdiction
+from ..jurisdictions import LANGUAGES, get_jurisdiction, offered_countries
 from ..sk_export import render_sk_self_assessment
 from ..scope import assess_scope, cached_scope_rules, implied_subsector, scope_for_organisation
 from ..report import STATUS_LABELS, effort_matrix, fonts_css_uri, render_csv, render_html, render_json, write_pdf
@@ -77,6 +77,8 @@ def _trend_svg(snapshots: list[Snapshot]) -> dict | None:
 def dashboard():
     db, catalogue, settings = current_app_parts()
     result, assessment, threat = evaluate_current(db, catalogue, settings.evidence_dir)
+    org = organisation(db)
+    jurisdiction = get_jurisdiction(org.country_code)
     snapshots = list(db.execute(select(Snapshot).order_by(Snapshot.taken_at.desc()).limit(90)).scalars())[::-1]
     answered = sum(1 for r in assessment.responses.values() if r.answer)
     pending = None
@@ -88,7 +90,7 @@ def dashboard():
     return render_template(
         "dashboard.html",
         result=result,
-        org=organisation(db),
+        org=org,
         answered=answered,
         total=len(catalogue.question_ids),
         matrix=effort_matrix(result),
@@ -96,8 +98,7 @@ def dashboard():
         pending=pending,
         activity=activity,
         threat=threat,
-        deadlines=(get_jurisdiction(organisation(db).country_code).upcoming_deadlines()
-                   if get_jurisdiction(organisation(db).country_code) else []),
+        deadlines=jurisdiction.upcoming_deadlines() if jurisdiction else [],
     )
 
 
@@ -147,7 +148,7 @@ def organisation_page():
             changed = tuple(selected) != org.framework_ids
             org.frameworks = ",".join(selected)
             country = request.form.get("country", "eu").strip().lower() or "eu"
-            if country not in COUNTRY_CODES:
+            if country not in offered_countries():
                 raise ValueError("country")
             if country != org.country_code:
                 changed = True
@@ -188,7 +189,7 @@ def organisation_page():
         "organisation.html", org=org, rules=rules, scope=scope,
         selected_subsector=org.subsector_id or implied_subsector(rules, org.sector),
         dora_scope_note=DORA_SCOPE_NOTE,
-        countries=COUNTRY_CODES,
+        countries=offered_countries(),
         languages=LANGUAGES,
         jurisdiction=get_jurisdiction(org.country_code),
     )

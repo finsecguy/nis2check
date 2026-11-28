@@ -1,5 +1,7 @@
 """Country files: validation, and a national ref for every citation the app already uses."""
 
+from contextlib import contextmanager
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -11,6 +13,8 @@ from nis2check.jurisdictions import (
     cited_articles,
     get_jurisdiction,
     load_jurisdiction,
+    national_unavailable_message,
+    offered_countries,
     parse_jurisdiction,
     references_acceptable,
     with_national,
@@ -92,8 +96,8 @@ def test_poland_terms_and_clocks_match_the_act():
     assert poland.clocks.early_hours is None
     assert poland.clocks.verified is True
     assert poland.law.reporting_channel_url == ""
-    assert all(ref.verified and ref.evidence_quote for ref in poland.article_map.values())
-    assert all(question.verified and question.evidence_quote for question in poland.extras)
+    assert all(ref.verified and ref.evidence_quote and ref.checked_against for ref in poland.article_map.values())
+    assert all(question.verified and question.evidence_quote and question.checked_against for question in poland.extras)
 
 
 def test_hungary_terms_and_clocks_match_the_act():
@@ -103,7 +107,7 @@ def test_hungary_terms_and_clocks_match_the_act():
     assert hungary.article("Art. 3(1)(a)").ref == "1. § (4) f)"
     assert hungary.clocks.early_hours is None
     assert hungary.clocks.verified is True
-    assert all(ref.verified and ref.evidence_quote for ref in hungary.article_map.values())
+    assert all(ref.verified and ref.evidence_quote and ref.checked_against for ref in hungary.article_map.values())
 
 
 def test_slovakia_keeps_verified_paragraphs_it_confirmed():
@@ -123,7 +127,7 @@ def test_slovakia_keeps_verified_paragraphs_it_confirmed():
     assert "§ 19" not in governance.ref
     czechia = load_jurisdiction("cz")
     assert czechia.law.number.startswith("264/2025")
-    assert all(ref.verified and ref.evidence_quote for ref in czechia.article_map.values())
+    assert all(ref.verified and ref.evidence_quote and ref.checked_against for ref in czechia.article_map.values())
     continuity = czechia.article("Art. 21(2)(c)")
     assert continuity.ref == "§ 14 odst. 1 písm. a) bod 13"
     assert "kontinuity činností only" in continuity.note
@@ -151,7 +155,18 @@ def test_a_country_is_offered_only_when_verified_or_experimentally_blocked(monke
         offered = get_jurisdiction(code)
         assert offered is not None
         assert references_acceptable(offered)
-        assert all(ref.verified is True and ref.evidence_quote for ref in offered.article_map.values())
+        assert all(
+            ref.verified is True and ref.evidence_quote and ref.checked_against
+            for ref in offered.article_map.values()
+        )
+        assert all(
+            question.verified is True and question.evidence_quote and question.checked_against
+            for question in offered.extras
+        )
+        assert all(
+            item.verified is True and item.evidence_quote and item.checked_against
+            for item in offered.deadlines
+        )
 
     data = yaml.safe_load((DATA / "sk.yaml").read_text(encoding="utf-8"))
     data["article_map"]["Art. 20"]["verified"] = False
@@ -165,3 +180,95 @@ def test_a_country_is_offered_only_when_verified_or_experimentally_blocked(monke
     data["article_map"]["Art. 20"]["status"] = ""
     unverified = parse_jurisdiction(data, "sk")
     assert references_acceptable(unverified) is False
+
+
+def test_verified_citation_needs_a_quote_and_the_text_it_was_read_in_at_load():
+    data = yaml.safe_load((DATA / "sk.yaml").read_text(encoding="utf-8"))
+    data["article_map"]["Art. 20"]["checked_against"] = ""
+    with pytest.raises(JurisdictionError, match="checked_against"):
+        parse_jurisdiction(data, "sk")
+
+    data = yaml.safe_load((DATA / "sk.yaml").read_text(encoding="utf-8"))
+    data["national_extras"][0]["evidence_quote"] = ""
+    with pytest.raises(JurisdictionError, match="evidence_quote"):
+        parse_jurisdiction(data, "sk")
+
+    data = yaml.safe_load((DATA / "sk.yaml").read_text(encoding="utf-8"))
+    data["article_map"]["Art. 20"]["verified"] = False
+    data["article_map"]["Art. 20"]["evidence_quote"] = ""
+    data["article_map"]["Art. 20"]["checked_against"] = ""
+    loaded = parse_jurisdiction(data, "sk")
+    assert loaded.article("Art. 20").verified is False
+    assert references_acceptable(loaded) is False
+
+
+def test_references_acceptable_requires_checked_against():
+    slovakia = load_jurisdiction("sk")
+    article = slovakia.article_map["Art. 20"]
+    slovakia.article_map["Art. 20"] = replace(article, checked_against="")
+    assert references_acceptable(slovakia) is False
+
+    fresh = load_jurisdiction("sk")
+    question = fresh.extras[0]
+    extras = (replace(question, checked_against=""),) + fresh.extras[1:]
+    assert references_acceptable(replace(fresh, extras=extras)) is False
+
+    fresh = load_jurisdiction("sk")
+    deadline = fresh.deadlines[0]
+    deadlines = (replace(deadline, checked_against=""),) + fresh.deadlines[1:]
+    assert references_acceptable(replace(fresh, deadlines=deadlines)) is False
+
+    fresh = load_jurisdiction("sk")
+    assert fresh.clocks.source_url
+    clocks = replace(fresh.clocks, checked_against="")
+    assert references_acceptable(replace(fresh, clocks=clocks)) is False
+
+
+@contextmanager
+def _fail_country(monkeypatch, code):
+    from nis2check import jurisdictions as jur
+
+    real = jur.references_acceptable
+
+    def wrapped(jurisdiction, experimental=None):
+        if jurisdiction.code == code:
+            return False
+        return real(jurisdiction, experimental)
+
+    monkeypatch.setattr(jur, "references_acceptable", wrapped)
+    jur._references_ok.cache_clear()
+    try:
+        yield
+    finally:
+        jur._references_ok.cache_clear()
+
+
+def test_a_failing_country_is_not_offered(monkeypatch):
+    with _fail_country(monkeypatch, "hu"):
+        assert get_jurisdiction("hu") is None
+        assert national_unavailable_message("hu") == "The national section for Hungary is unavailable."
+        assert "hu" not in offered_countries()
+        assert offered_countries() == ("eu", "sk", "cz", "pl")
+        assert get_jurisdiction("sk") is not None
+        assert national_unavailable_message("sk") == ""
+        assert national_unavailable_message("eu") == ""
+
+
+def test_reference_check_is_cached_per_country(monkeypatch):
+    from nis2check import jurisdictions as jur
+
+    calls = {"n": 0}
+    real = jur.references_acceptable
+
+    def wrapped(jurisdiction, experimental=None):
+        calls["n"] += 1
+        return real(jurisdiction, experimental)
+
+    monkeypatch.setattr(jur, "references_acceptable", wrapped)
+    jur._references_ok.cache_clear()
+    try:
+        assert get_jurisdiction("cz") is not None
+        assert get_jurisdiction("cz") is not None
+        assert calls["n"] == 1
+    finally:
+        jur._references_ok.cache_clear()

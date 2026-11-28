@@ -32,6 +32,8 @@ from importlib import resources
 
 import yaml
 
+from .citations import read_evidence
+
 OUTCOMES = ("essential", "important", "in_scope", "out_of_scope", "insufficient")
 OUTCOME_LABELS = {
     "essential": "Essential entity",
@@ -172,16 +174,8 @@ def _text(value) -> str:
 
 def _evidence(raw: dict, where: str) -> tuple[str, str, bool]:
     """A scope citation. verified true is allowed only with a quote and the text read."""
-    if "verified" not in raw:
-        raise ScopeRulesError(f"{where}: missing verified")
-    verified = raw.get("verified")
-    if not isinstance(verified, bool):
-        raise ScopeRulesError(f"{where}: verified must be true or false")
-    quote = _text(raw.get("evidence_quote"))
-    checked = _text(raw.get("checked_against"))
-    if verified and (not quote or not checked):
-        raise ScopeRulesError(f"{where}: verified true needs evidence_quote and checked_against")
-    return quote, checked, verified
+    quote, checked, verified = read_evidence(raw, where, ScopeRulesError, required=True)
+    return quote, checked, verified is True
 
 
 def _articles(value) -> tuple[str, ...]:

@@ -1,9 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- The country picker lists only a country whose citations pass the reference check, and saving any other country is rejected. When a saved country no longer passes, the organisation, report, incident and deadline pages say its national section is unavailable.
+- A verified citation in a country file needs an evidence quote and the text it was checked against, both when the file is loaded and when the country is offered. The catalogue and the scope rules already used that load-time check.
+- The reference check for a bundled country is cached with the loaded file, and the dashboard runs it once.
+- The 0.4.2 note on HU-0311 and PL-0361 now says those rows record source websites that failed to load, not blocked data citations.
+- The package version is checked against the version in pyproject.toml.
+- drafts/ in .gitignore sits below the local secrets and database entries.
+
 ## 0.4.2 - 2026-11-28
 
 - Security: Docker Compose now binds to localhost by default. Set NIS2_BIND to expose it.
-- Every legal citation (EU, SK, CZ, HU, PL) was checked against official texts. Evidence is in docs/verification/claims.csv. Corrected: EU 61, SK 9, CZ 6, HU 36, PL 14. Removed: HU 1, PL 2. HU-0311 and PL-0361 stay blocked.
+- Every legal citation (EU, SK, CZ, HU, PL) was checked against official texts. Evidence is in docs/verification/claims.csv. Corrected: EU 61, SK 9, CZ 6, HU 36, PL 14. Removed: HU 1, PL 2. HU-0311 and PL-0361 are source websites that failed to load during verification, not data citations.
 - NIS2_EXPERIMENTAL_COUNTRIES lists countries that may be loaded with blocked citations. Any other country is offered only when its citations are verified.
 - The long README sections now live in docs/operations.md, docs/sso.md, docs/ciso-assistant.md and docs/jurisdictions/README.md.
 

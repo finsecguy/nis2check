@@ -1,5 +1,8 @@
 """Web: country selection, national questions, dual citations, clocks and deadlines."""
 
+import re
+from contextlib import contextmanager
+
 import pytest
 
 pytest.importorskip("flask")
@@ -100,6 +103,74 @@ def test_hungarian_report_says_the_auditor_must_do_the_audit(client):
     assert "An auditor registered with SZTFH must perform the cybersecurity audit." in html
     assert "unverified" not in html.lower()
     assert "National requirements (HU)" in client.get("/assessment").data.decode()
+
+
+def _country_select(page: str) -> str:
+    match = re.search(r'<select id="country".*?</select>', page, re.S)
+    assert match, "country picker is missing"
+    return match.group(0)
+
+
+@contextmanager
+def _fail_country(monkeypatch, code):
+    from nis2check import jurisdictions as jur
+
+    real = jur.references_acceptable
+
+    def wrapped(jurisdiction, experimental=None):
+        if jurisdiction.code == code:
+            return False
+        return real(jurisdiction, experimental)
+
+    monkeypatch.setattr(jur, "references_acceptable", wrapped)
+    jur._references_ok.cache_clear()
+    try:
+        yield
+    finally:
+        jur._references_ok.cache_clear()
+
+
+def test_picker_lists_and_accepts_only_countries_that_pass(client, monkeypatch):
+    _admin(client)
+    with _fail_country(monkeypatch, "hu"):
+        page = client.get("/organisation").data.decode()
+        picker = _country_select(page)
+        assert 'value="eu"' in picker
+        assert 'value="sk"' in picker
+        assert 'value="cz"' in picker
+        assert 'value="pl"' in picker
+        assert 'value="hu"' not in picker
+        saved = _country(client, "sk")
+        assert saved.status_code == 302
+        rejected = _country(client, "hu")
+        assert rejected.status_code == 302
+        again = client.get("/organisation").data.decode()
+        assert "Choose a country from the list." in again
+        picker = _country_select(again)
+        assert 'value="sk" selected' in picker
+        assert "National requirements (HU)" not in client.get("/assessment").data.decode()
+        assert "National requirements (SK)" in client.get("/assessment").data.decode()
+
+
+def test_unavailable_saved_country_shows_a_banner(client, monkeypatch):
+    _admin(client)
+    assert _country(client, "pl").status_code == 302
+    created = client.post("/incidents/new", data={
+        "title": "Outage", "detected_at": "2026-04-01T08:00", "summary": "Link down",
+        "time_is_utc": "1",
+    })
+    incident = created.headers["Location"]
+    message = "The national section for Poland is unavailable."
+    with _fail_country(monkeypatch, "pl"):
+        # Organisation (settings), report, incident list and detail, and the
+        # dashboard, which is the page that lists national deadlines.
+        for path in ("/organisation", "/report", "/report/view", "/incidents", incident, "/"):
+            page = client.get(path).data.decode()
+            assert message in page, path
+        assert "3 Apr 2027" not in client.get("/").data.decode()
+        picker = _country_select(client.get("/organisation").data.decode())
+        assert 'value="pl"' not in picker
+        assert 'value="eu" selected' in picker
 
 
 def test_scope_wizard_shows_the_national_term(client):

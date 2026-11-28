@@ -20,7 +20,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7"]
+dev = ["pytest>=7", "tomli>=1.2.2; python_version < '3.11'"]
 pdf = ["weasyprint>=60"]
 web = ["Flask>=3.0", "Flask-WTF>=1.2", "SQLAlchemy>=2.0", "Authlib>=1.3", "requests>=2.31",
        "gunicorn>=22", "weasyprint>=60", "fpdf2==2.8.9"]

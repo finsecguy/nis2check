@@ -13,7 +13,7 @@ from flask_wtf.csrf import CSRFError, CSRFProtect
 from .. import __version__
 from ..frameworks import FRAMEWORK_IDS, LEX_SPECIALIS, framework_label, load_bundled_catalogue
 from ..i18n import t
-from ..jurisdictions import COUNTRY_LANGUAGE, question_text
+from ..jurisdictions import COUNTRY_LANGUAGE, national_unavailable_message, question_text
 from .config import load_settings
 from .models import ROLE_LABELS, User, make_session
 
@@ -140,17 +140,19 @@ def create_app(**overrides) -> Flask:
         org_name = ""
         framework_ids = ("nis2",)
         org_country = "eu"
+        national_unavailable = ""
         if g.get("user"):
             from .services import organisation
             org = organisation(db())
             org_name = org.name
             framework_ids = org.framework_ids
             org_country = org.country_code
+            national_unavailable = national_unavailable_message(org_country)
         lang = getattr(g, "lang", None) or "en"
         return {"current_user": g.get("user"), "role_labels": ROLE_LABELS, "app_version": __version__,
                 "org_name": org_name, "framework_ids": framework_ids,
                 "framework_label": framework_label(framework_ids), "lex_specialis": LEX_SPECIALIS,
-                "org_country": org_country,
+                "org_country": org_country, "national_unavailable": national_unavailable,
                 "tr": lambda key, **kwargs: t(key, lang, **kwargs), "lang": lang}
 
     @app.errorhandler(403)

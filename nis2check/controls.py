@@ -9,6 +9,8 @@ from typing import Iterator
 
 import yaml
 
+from .citations import read_evidence
+
 PRIORITY_WEIGHTS = {"critical": 3, "high": 2, "medium": 1}
 EFFORT_COST = {"low": 1, "medium": 2, "high": 3}
 
@@ -90,14 +92,7 @@ class Catalogue:
 
 def _evidence(mapping: dict, where: str) -> tuple[str, str, bool | None]:
     """Read a citation check. ``verified: true`` needs a quote and the text it was read in."""
-    verified = mapping.get("verified", None)
-    if verified is not None and not isinstance(verified, bool):
-        raise CatalogueError(f"{where}: verified must be true or false")
-    quote = " ".join(str(mapping.get("evidence_quote") or "").split())
-    checked = " ".join(str(mapping.get("checked_against") or "").split())
-    if verified is True and (not quote or not checked):
-        raise CatalogueError(f"{where}: verified true needs evidence_quote and checked_against")
-    return quote, checked, verified
+    return read_evidence(mapping, where, CatalogueError)
 
 
 def _require(mapping: dict, key: str, where: str):

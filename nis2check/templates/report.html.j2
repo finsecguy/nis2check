@@ -76,6 +76,7 @@
   table.matrix td.q-quick { border: 1.25pt solid var(--navy); }
   .q-quick .q-title { color: var(--navy); }
   .note { border-left: 2pt solid var(--navy); padding: 2pt 0 2pt 10pt; margin: 8pt 0 10pt; font-size: 8.5pt; }
+  .banner { border-left: 3pt solid var(--red); padding: 6pt 0 6pt 10pt; margin: 0 0 12pt; font-weight: 600; }
   footer.report-foot { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid var(--line); font-size: 8pt; color: var(--text-2); }
   .appendix, .new-page { page-break-before: always; break-before: page; }
 
@@ -105,6 +106,7 @@
   <div class="kicker">{{ kicker }}</div>
   <h1>{{ assessment.entity.name or "Unnamed organisation" }}</h1>
   <p class="muted" style="margin-bottom: 14pt;">A self-assessment against {{ cover_line }}.</p>
+  {% if national_unavailable %}<div class="banner" role="status">{{ national_unavailable }}</div>{% endif %}
   {% if labels.assessed_against %}<p>{{ labels.assessed_against }}</p>{% endif %}
   {% if jurisdiction %}
     {% for notice in jurisdiction.notices %}

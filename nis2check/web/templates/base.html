@@ -55,6 +55,7 @@
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% for cat, msg in messages %}<div class="flash {{ cat }}" role="status">{{ msg }}</div>{% endfor %}
     {% endwith %}
+    {% if national_unavailable %}<div class="banner" role="status">{{ national_unavailable }}</div>{% endif %}
     {% block content %}{% endblock %}
     <footer class="foot">nis2check {{ app_version }}. {{ tr('footer') }} ({{ framework_label }})</footer>
   </main>

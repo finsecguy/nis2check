@@ -6,7 +6,8 @@ scope rules already use to a national provision, and adds questions that have
 no Directive equivalent.
 
 ``verified`` is true only when the paragraph number and its title were read in
-the official consolidated text. A false flag is kept on the report so an
+the official consolidated text. That citation then carries the quote and the
+name of the text it was read in. A false flag is kept on the report so an
 unchecked citation is not filed as if it had been confirmed.
 """
 
@@ -21,6 +22,7 @@ from pathlib import Path
 
 import yaml
 
+from .citations import read_evidence
 from .controls import PRIORITY_WEIGHTS, EFFORT_COST, Catalogue, CatalogueError, Domain, Question, _require
 
 COUNTRY_CODES = ("eu", "sk", "cz", "hu", "pl")
@@ -262,10 +264,10 @@ def _allowed_articles() -> set[str]:
     return cited_articles() | set(_ENGINE_ARTICLES)
 
 
-def _bool(value, where: str) -> bool:
-    if not isinstance(value, bool):
-        raise JurisdictionError(f"{where}: verified must be true or false")
-    return value
+def _evidence(mapping: dict, where: str) -> tuple[str, str, bool]:
+    """A country citation. ``verified: true`` needs a quote and the text it was read in."""
+    quote, checked, verified = read_evidence(mapping, where, JurisdictionError)
+    return quote, checked, verified is True
 
 
 def _clocks(raw, where: str) -> ClockRules:
@@ -282,6 +284,7 @@ def _clocks(raw, where: str) -> ClockRules:
             raise JurisdictionError(f"{where}: {key} must be a positive number of hours or days")
         return value
 
+    quote, checked, verified = _evidence(raw, f"{where} incident_clocks")
     return ClockRules(
         early_hours=hours("early_hours"),
         notification_hours=hours("notification_hours"),
@@ -289,9 +292,9 @@ def _clocks(raw, where: str) -> ClockRules:
         further_days=hours("further_days"),
         source_url=str(raw.get("source_url") or "").strip(),
         note=" ".join(str(raw.get("note") or "").split()),
-        verified=_bool(raw.get("verified", False), f"{where} incident_clocks"),
-        evidence_quote=" ".join(str(raw.get("evidence_quote") or "").split()),
-        checked_against=" ".join(str(raw.get("checked_against") or "").split()),
+        verified=verified,
+        evidence_quote=quote,
+        checked_against=checked,
     )
 
 
@@ -355,15 +358,16 @@ def parse_jurisdiction(data: dict, code: str | None = None) -> Jurisdiction:
             raise JurisdictionError(f"{where}: article '{article}' is missing source_url")
         if article in article_map:
             raise JurisdictionError(f"{where}: duplicate article key '{article}'")
+        quote, checked, verified = _evidence(raw, f"{where} article '{article}'")
         article_map[article] = ArticleRef(
             article=article,
             ref=str(raw.get("ref") or "").strip(),
             title=" ".join(str(raw.get("title") or "").split()),
             source_url=source,
-            verified=_bool(raw.get("verified", False), f"{where} article '{article}'"),
+            verified=verified,
             note=" ".join(str(raw.get("note") or "").split()),
-            evidence_quote=" ".join(str(raw.get("evidence_quote") or "").split()),
-            checked_against=" ".join(str(raw.get("checked_against") or "").split()),
+            evidence_quote=quote,
+            checked_against=checked,
             status=str(raw.get("status") or "").strip(),
         )
     required = required | {"Art. 2", "Art. 3"}
@@ -395,10 +399,10 @@ def parse_jurisdiction(data: dict, code: str | None = None) -> Jurisdiction:
             raise JurisdictionError(
                 f"question {qid}: effort must be one of {sorted(EFFORT_COST)}"
             )
-        verified = raw.get("verified", False)
         extra_source = str(raw.get("source_url") or "").strip()
         if not extra_source:
             raise JurisdictionError(f"question {qid}: missing source_url")
+        quote, checked, verified = _evidence(raw, f"question {qid}")
         extras.append(
             Question(
                 id=qid,
@@ -411,10 +415,10 @@ def parse_jurisdiction(data: dict, code: str | None = None) -> Jurisdiction:
                 article=str(raw.get("article") or "").strip(),
                 text_en=str(raw.get("text_en") or "").strip(),
                 source_url=extra_source,
-                verified=_bool(verified, f"question {qid}"),
+                verified=verified,
                 note=" ".join(str(raw.get("note") or "").split()),
-                evidence_quote=" ".join(str(raw.get("evidence_quote") or "").split()),
-                checked_against=" ".join(str(raw.get("checked_against") or "").split()),
+                evidence_quote=quote,
+                checked_against=checked,
             )
         )
     if not extras:
@@ -441,6 +445,7 @@ def parse_jurisdiction(data: dict, code: str | None = None) -> Jurisdiction:
                 raise JurisdictionError(
                     f"{where}: deadline '{did}' date must be YYYY-MM-DD"
                 ) from exc
+        quote, checked, verified = _evidence(raw, f"{where} deadline '{did}'")
         deadlines.append(
             Deadline(
                 id=did,
@@ -449,10 +454,10 @@ def parse_jurisdiction(data: dict, code: str | None = None) -> Jurisdiction:
                 source_url=source,
                 date=parsed_date,
                 relative=" ".join(str(raw.get("relative") or "").split()),
-                verified=_bool(raw.get("verified", False), f"{where} deadline '{did}'"),
+                verified=verified,
                 note=" ".join(str(raw.get("note") or "").split()),
-                evidence_quote=" ".join(str(raw.get("evidence_quote") or "").split()),
-                checked_against=" ".join(str(raw.get("checked_against") or "").split()),
+                evidence_quote=quote,
+                checked_against=checked,
             )
         )
 
@@ -529,31 +534,51 @@ def experimental_countries() -> frozenset[str]:
     return frozenset(part.strip().lower() for part in raw.split(",") if part.strip())
 
 
-def references_acceptable(jurisdiction: Jurisdiction) -> bool:
+def _citation_read(verified: bool | None, quote: str, checked: str) -> bool:
+    return verified is True and bool(quote.strip()) and bool(checked.strip())
+
+
+def references_acceptable(
+    jurisdiction: Jurisdiction, experimental: frozenset[str] | None = None,
+) -> bool:
     """True when every citation is verified, or blocked and the country is experimental.
 
-    A blocked citation is never treated as verified. It can be offered only when
-    the country code is listed in ``NIS2_EXPERIMENTAL_COUNTRIES``.
+    A verified citation needs an evidence quote and ``checked_against``. A blocked
+    citation is never treated as verified. It can be offered only when the country
+    code is listed in ``NIS2_EXPERIMENTAL_COUNTRIES``. ``experimental`` overrides
+    that setting, which lets the per-country cache key the result on it.
     """
-    experimental = jurisdiction.code in experimental_countries()
+    if experimental is None:
+        experimental = experimental_countries()
+    experimental_ok = jurisdiction.code in experimental
     for ref in jurisdiction.article_map.values():
         if ref.verified is True:
-            if not ref.evidence_quote.strip():
+            if not _citation_read(ref.verified, ref.evidence_quote, ref.checked_against):
                 return False
             continue
-        if experimental and ref.status == "blocked":
+        if experimental_ok and ref.status == "blocked":
             continue
         return False
     for question in jurisdiction.extras:
-        if question.verified is not True or not question.evidence_quote.strip():
+        if not _citation_read(question.verified, question.evidence_quote, question.checked_against):
             return False
     for deadline in jurisdiction.deadlines:
-        if deadline.verified is not True or not deadline.evidence_quote.strip():
+        if not _citation_read(deadline.verified, deadline.evidence_quote, deadline.checked_against):
             return False
     clocks = jurisdiction.clocks
-    if clocks.source_url and (clocks.verified is not True or not clocks.evidence_quote.strip()):
+    if clocks.source_url and not _citation_read(clocks.verified, clocks.evidence_quote, clocks.checked_against):
         return False
     return True
+
+
+@lru_cache(maxsize=32)
+def _references_ok(code: str, experimental: frozenset[str]) -> bool:
+    """Cached :func:`references_acceptable` for one bundled country file.
+
+    ``experimental`` is part of the key because ``NIS2_EXPERIMENTAL_COUNTRIES``
+    changes the result.
+    """
+    return references_acceptable(_cached(code), experimental)
 
 
 def get_jurisdiction(code: str | None) -> Jurisdiction | None:
@@ -571,9 +596,33 @@ def get_jurisdiction(code: str | None) -> Jurisdiction | None:
     if normalised not in NATIONAL_CODES:
         return None
     loaded = _cached(normalised)
-    if references_acceptable(loaded):
+    if _references_ok(normalised, experimental_countries()):
         return loaded
     return None
+
+
+COUNTRY_NAMES = {
+    "eu": "the European Union",
+    "sk": "Slovakia",
+    "cz": "Czechia",
+    "hu": "Hungary",
+    "pl": "Poland",
+}
+
+
+def offered_countries() -> tuple[str, ...]:
+    """``eu`` plus each national code whose citations pass :func:`references_acceptable`."""
+    return tuple(code for code in COUNTRY_CODES if code == "eu" or get_jurisdiction(code) is not None)
+
+
+def national_unavailable_message(code: str | None) -> str:
+    """Banner text when a saved national country is no longer offered. Empty otherwise."""
+    if not code:
+        return ""
+    normalised = str(code).strip().lower()
+    if normalised not in NATIONAL_CODES or get_jurisdiction(normalised) is not None:
+        return ""
+    return f"The national section for {COUNTRY_NAMES[normalised]} is unavailable."
 
 
 def with_national(catalogue: Catalogue, jurisdiction: Jurisdiction | None) -> Catalogue:
