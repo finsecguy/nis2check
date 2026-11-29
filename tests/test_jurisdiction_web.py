@@ -152,6 +152,82 @@ def test_picker_lists_and_accepts_only_countries_that_pass(client, monkeypatch):
         assert "National requirements (SK)" in client.get("/assessment").data.decode()
 
 
+def _saved_org(app):
+    from nis2check.web.services import organisation
+
+    org = organisation(app.extensions["nis2_db"]())
+    return org.name, org.country_code
+
+
+# Banner text for a saved Hungary whose citations no longer pass, in each UI language.
+HU_UNAVAILABLE = {
+    "en": "The national section for Hungary is unavailable.",
+    "sk": "Vnútroštátna časť pre Maďarsko nie je k dispozícii.",
+    "cs": "Vnitrostátní část pro Maďarsko není k dispozici.",
+    "hu": "Magyarország nemzeti szakasza nem érhető el.",
+    "pl": "Sekcja krajowa (Węgry) jest niedostępna.",
+}
+
+
+def test_rename_keeps_a_saved_country_that_is_no_longer_offered(client, app, monkeypatch):
+    """The picker used to fall back to EU, so a later save wiped the stored country."""
+    _admin(client)
+    assert _country(client, "hu").status_code == 302
+    client.post("/language", data={"language": "en"})
+    with _fail_country(monkeypatch, "hu"):
+        page = client.get("/organisation").data.decode()
+        picker = _country_select(page)
+        assert 'value="hu" selected' in picker
+        assert 'value="eu" selected' not in picker
+        selected = re.search(r'<option value="([^"]+)" selected>', picker).group(1)
+        assert selected == "hu"
+
+        renamed = client.post("/organisation", data={
+            "name": "Renamed", "country": selected, "frameworks": "nis2",
+        })
+        assert renamed.status_code == 302
+        assert _saved_org(app) == ("Renamed", "hu")
+        kept = client.get("/organisation").data.decode()
+        assert HU_UNAVAILABLE["en"] in kept
+        assert 'value="hu" selected' in _country_select(kept)
+
+        for lang, message in HU_UNAVAILABLE.items():
+            assert client.post("/language", data={"language": lang}).status_code == 302
+            for path in ("/organisation", "/report/view"):
+                body = client.get(path).data.decode()
+                assert message in body, path
+                for other in HU_UNAVAILABLE.values():
+                    if other != message:
+                        assert other not in body, path
+        client.post("/language", data={"language": "en"})
+
+        with _fail_country(monkeypatch, "pl"):
+            offered = _country_select(client.get("/organisation").data.decode())
+            assert 'value="pl"' not in offered
+            assert 'value="hu" selected' in offered
+            rejected = client.post("/organisation", data={
+                "name": "Renamed", "country": "pl", "frameworks": "nis2",
+            })
+            assert rejected.status_code == 302
+            refused = client.get("/organisation").data.decode()
+            assert "Choose a country from the list." in refused
+            assert _saved_org(app) == ("Renamed", "hu")
+            assert HU_UNAVAILABLE["en"] in refused
+
+        switched = client.post("/organisation", data={
+            "name": "Renamed", "country": "eu", "frameworks": "nis2",
+        })
+        assert switched.status_code == 302
+        assert _saved_org(app) == ("Renamed", "eu")
+        after = client.get("/organisation").data.decode()
+        assert "Choose a country from the list." not in after
+        for message in HU_UNAVAILABLE.values():
+            assert message not in after
+        picker = _country_select(after)
+        assert 'value="eu" selected' in picker
+        assert 'value="hu"' not in picker
+
+
 def test_unavailable_saved_country_shows_a_banner(client, monkeypatch):
     _admin(client)
     assert _country(client, "pl").status_code == 302
@@ -161,6 +237,9 @@ def test_unavailable_saved_country_shows_a_banner(client, monkeypatch):
     })
     incident = created.headers["Location"]
     message = "The national section for Poland is unavailable."
+    # The UI language follows Poland unless the user picks one. Pin English so
+    # this check stays on the English sentence; the rename test covers the rest.
+    client.post("/language", data={"language": "en"})
     with _fail_country(monkeypatch, "pl"):
         # Organisation (settings), report, incident list and detail, and the
         # dashboard, which is the page that lists national deadlines.
@@ -169,8 +248,8 @@ def test_unavailable_saved_country_shows_a_banner(client, monkeypatch):
             assert message in page, path
         assert "3 Apr 2027" not in client.get("/").data.decode()
         picker = _country_select(client.get("/organisation").data.decode())
-        assert 'value="pl"' not in picker
-        assert 'value="eu" selected' in picker
+        assert 'value="pl" selected' in picker
+        assert 'value="eu" selected' not in picker
 
 
 def test_scope_wizard_shows_the_national_term(client):

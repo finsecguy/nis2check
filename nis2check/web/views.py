@@ -18,7 +18,7 @@ from sqlalchemy import select
 from ..assessment import ANSWER_VALUES
 from ..ciso import export_zip
 from ..frameworks import DORA_SCOPE_NOTE, framework_ids_of, framework_label, parse_frameworks
-from ..jurisdictions import LANGUAGES, get_jurisdiction, offered_countries
+from ..jurisdictions import LANGUAGES, get_jurisdiction, national_unavailable_message, offered_countries
 from ..sk_export import render_sk_self_assessment
 from ..scope import assess_scope, cached_scope_rules, implied_subsector, scope_for_organisation
 from ..report import STATUS_LABELS, effort_matrix, fonts_css_uri, render_csv, render_html, render_json, write_pdf
@@ -148,7 +148,8 @@ def organisation_page():
             changed = tuple(selected) != org.framework_ids
             org.frameworks = ",".join(selected)
             country = request.form.get("country", "eu").strip().lower() or "eu"
-            if country not in offered_countries():
+            # A saved country stays when it is no longer offered. Any other value must be offered.
+            if country not in offered_countries() and country != org.country_code:
                 raise ValueError("country")
             if country != org.country_code:
                 changed = True
@@ -189,7 +190,7 @@ def organisation_page():
         "organisation.html", org=org, rules=rules, scope=scope,
         selected_subsector=org.subsector_id or implied_subsector(rules, org.sector),
         dora_scope_note=DORA_SCOPE_NOTE,
-        countries=offered_countries(),
+        countries=offered_countries() + ((org.country_code,) if national_unavailable_message(org.country_code) else ()),
         languages=LANGUAGES,
         jurisdiction=get_jurisdiction(org.country_code),
     )

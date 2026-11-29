@@ -397,7 +397,7 @@ def render_html(
             "unverified": t("report.unverified", lang),
         },
         jurisdiction=jurisdiction,
-        national_unavailable=national_unavailable_message(getattr(assessment, "country", None)),
+        national_unavailable=national_unavailable_message(getattr(assessment, "country", None), lang),
         lang=lang,
         deadlines=jurisdiction.upcoming_deadlines() if jurisdiction else [],
         measures=f"{label} measures",
