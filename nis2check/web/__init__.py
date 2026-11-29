@@ -137,6 +137,7 @@ def create_app(**overrides) -> Flask:
 
     @app.context_processor
     def globals_():
+        lang = getattr(g, "lang", None) or "en"
         org_name = ""
         framework_ids = ("nis2",)
         org_country = "eu"
@@ -147,8 +148,7 @@ def create_app(**overrides) -> Flask:
             org_name = org.name
             framework_ids = org.framework_ids
             org_country = org.country_code
-            national_unavailable = national_unavailable_message(org_country)
-        lang = getattr(g, "lang", None) or "en"
+            national_unavailable = national_unavailable_message(org_country, lang)
         return {"current_user": g.get("user"), "role_labels": ROLE_LABELS, "app_version": __version__,
                 "org_name": org_name, "framework_ids": framework_ids,
                 "framework_label": framework_label(framework_ids), "lex_specialis": LEX_SPECIALIS,

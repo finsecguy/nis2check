@@ -247,6 +247,11 @@ def test_a_failing_country_is_not_offered(monkeypatch):
     with _fail_country(monkeypatch, "hu"):
         assert get_jurisdiction("hu") is None
         assert national_unavailable_message("hu") == "The national section for Hungary is unavailable."
+        assert national_unavailable_message("hu", "en") == "The national section for Hungary is unavailable."
+        assert national_unavailable_message("hu", "sk") == "Vnútroštátna časť pre Maďarsko nie je k dispozícii."
+        assert national_unavailable_message("hu", "cs") == "Vnitrostátní část pro Maďarsko není k dispozici."
+        assert national_unavailable_message("hu", "hu") == "Magyarország nemzeti szakasza nem érhető el."
+        assert national_unavailable_message("hu", "pl") == "Sekcja krajowa (Węgry) jest niedostępna."
         assert "hu" not in offered_countries()
         assert offered_countries() == ("eu", "sk", "cz", "pl")
         assert get_jurisdiction("sk") is not None

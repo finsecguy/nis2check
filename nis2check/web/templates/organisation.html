@@ -43,10 +43,9 @@
     <h2>{{ tr('org.country') }}</h2>
     <p class="small muted">{{ tr('org.country_help') }}</p>
     <label for="country">{{ tr('org.country') }}</label>
-    {% set picked = org.country_code if org.country_code in countries else 'eu' %}
     <select id="country" name="country" {{ 'disabled' if ro }}>
       {% for code in countries %}
-        <option value="{{ code }}" {{ 'selected' if picked == code }}>{{ tr('country.' ~ code) }}</option>
+        <option value="{{ code }}" {{ 'selected' if org.country_code == code }}>{{ tr('country.' ~ code) }}</option>
       {% endfor %}
     </select>
     <div class="note">{{ lex_specialis }}</div>

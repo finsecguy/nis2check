@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Saving the organisation page keeps a country whose national section is no longer offered, instead of replacing it with EU. The banner that names that country is translated.
 - The country picker lists only a country whose citations pass the reference check, and saving any other country is rejected. When a saved country no longer passes, the organisation, report, incident and deadline pages say its national section is unavailable.
 - A verified citation in a country file needs an evidence quote and the text it was checked against, both when the file is loaded and when the country is offered. The catalogue and the scope rules already used that load-time check.
 - The reference check for a bundled country is cached with the loaded file, and the dashboard runs it once.

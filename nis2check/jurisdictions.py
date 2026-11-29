@@ -24,6 +24,7 @@ import yaml
 
 from .citations import read_evidence
 from .controls import PRIORITY_WEIGHTS, EFFORT_COST, Catalogue, CatalogueError, Domain, Question, _require
+from .i18n import t
 
 COUNTRY_CODES = ("eu", "sk", "cz", "hu", "pl")
 NATIONAL_CODES = ("sk", "cz", "hu", "pl")
@@ -601,28 +602,22 @@ def get_jurisdiction(code: str | None) -> Jurisdiction | None:
     return None
 
 
-COUNTRY_NAMES = {
-    "eu": "the European Union",
-    "sk": "Slovakia",
-    "cz": "Czechia",
-    "hu": "Hungary",
-    "pl": "Poland",
-}
-
-
 def offered_countries() -> tuple[str, ...]:
     """``eu`` plus each national code whose citations pass :func:`references_acceptable`."""
     return tuple(code for code in COUNTRY_CODES if code == "eu" or get_jurisdiction(code) is not None)
 
 
-def national_unavailable_message(code: str | None) -> str:
-    """Banner text when a saved national country is no longer offered. Empty otherwise."""
+def national_unavailable_message(code: str | None, lang: str | None = None) -> str:
+    """Banner text when a saved national country is no longer offered. Empty otherwise.
+
+    ``lang`` is the UI language. The country name is the translated one.
+    """
     if not code:
         return ""
     normalised = str(code).strip().lower()
     if normalised not in NATIONAL_CODES or get_jurisdiction(normalised) is not None:
         return ""
-    return f"The national section for {COUNTRY_NAMES[normalised]} is unavailable."
+    return t("org.national_unavailable", lang, country=t(f"country.{normalised}", lang))
 
 
 def with_national(catalogue: Catalogue, jurisdiction: Jurisdiction | None) -> Catalogue:
