@@ -75,6 +75,8 @@
   table.matrix td.q-quick { border: 1.25pt solid var(--navy); }
   .q-quick .q-title { color: var(--navy); }
   .note { border-left: 2pt solid var(--navy); padding: 2pt 0 2pt 10pt; margin: 8pt 0 10pt; font-size: 8.5pt; }
+  .banner { border-left: 3pt solid var(--red); padding: 6pt 0 6pt 10pt; margin: 0 0 12pt; font-weight: 600; }
+  footer.report-foot { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid var(--line); font-size: 8pt; color: var(--text-2); }
   .appendix, .new-page { page-break-before: always; break-before: page; }
 
   .toolbar { max-width: 210mm; margin: 0 auto; padding: 16px 18mm 0; text-align: right; }
@@ -108,8 +110,8 @@
       <tr><th>Assessment date</th><td>2026-11-15</td></tr>
       <tr><th>Prepared by</th><td>Example assessor</td></tr>
       <tr><th>Framework</th><td>Directive (EU) 2022/2555 (NIS2) (control catalogue v1.1)</td></tr>
-      <tr><th>Control weighting</th><td>Threat-informed (threat data of 2026-11-23: VCDB 2020-2026, ATT&amp;CK v20.1)</td></tr>
-      <tr><th>Report generated</th><td>23 Nov 2026 with nis2check 0.3.0</td></tr>
+      <tr><th>Control weighting</th><td>Threat-informed (threat data of 2026-11-30: VCDB 2022-2026, ATT&amp;CK v20.1)</td></tr>
+      <tr><th>Report generated</th><td>30 Nov 2026 with nis2check 0.4.2</td></tr>
       <tr><th>Classification</th><td>Confidential</td></tr>
     </tbody>
   </table>
@@ -130,7 +132,7 @@
       <td><strong>10</strong>answers need evidence</td>
     </tr></tbody>
   </table>
-<p>Acme Logistics s.r.o. (fictional) was assessed against the cybersecurity risk-management, governance and incident reporting requirements of Directive (EU) 2022/2555 (NIS2), Articles 20, 21 and 23. Based on the information provided, the organisation is likely within the scope of NIS2 as an <b>important entity</b> (medium enterprise, Annex I sector).</p><p>Overall compliance is assessed at <b>54%</b> (maturity: partial). Of 39 applicable controls, 13 are met, 9 partially met, 15 not met and 2 not yet assessed. Only <b>40%</b> is supported by evidence, so the position should be treated as indicative until the 10 evidence gaps are closed.</p><p>The weakest areas are assessing the effectiveness of measures (Art. 21(2)(f), 0%), incident reporting obligations (Art. 23, 0%) and secure acquisition, development and maintenance; vulnerability handling (Art. 21(2)(e), 27%). 1 critical control is not met or not assessed; these should be addressed first (see section 4).</p><p>8 open items are high impact and low effort (quick wins): REP-02, BCM-02, GOV-03, REP-01, REP-03, MFA-01, and others. Closing these first gives the fastest reduction in risk (see section 3.3).</p>
+<p>Acme Logistics s.r.o. (fictional) was assessed against the cybersecurity risk-management, governance and incident reporting requirements of Directive (EU) 2022/2555 (NIS2), Articles 20, 21 and 23. Based on the information provided, the organisation is likely within the scope of NIS2 as an <b>important entity</b> (medium enterprise, Annex I sector).</p><p>Overall compliance is assessed at <b>54%</b> (maturity: partial). Of 39 applicable controls, 13 are met, 9 partially met, 15 not met and 2 not yet assessed. Only <b>40%</b> is supported by evidence, so the position should be treated as indicative until the 10 evidence gaps are closed.</p><p>The weakest areas are assessing the effectiveness of measures (Art. 21(2)(f), 0%), incident reporting obligations (Art. 23, 0%) and secure acquisition, development and maintenance; vulnerability handling (Art. 21(2)(e), 27%). 1 critical control is not met or not assessed; these should be addressed first (see section 4).</p><p>8 open items are high impact and low effort (quick wins): REP-02, GOV-03, BCM-02, REP-01, REP-03, MFA-01, and others. Closing these first gives the fastest reduction in risk (see section 3.3).</p>
   <h2>2. Scope and applicability</h2>
   <table class="control">
     <tbody>
@@ -155,8 +157,8 @@
         <td>Governance and management accountability</td>
         <td class="nowrap">Art. 20</td>
         <td class="c nowrap">2/4</td>
-        <td style="vertical-align: middle;"><div class="bar"><span class="rag-amber" style="width: 59.7%"></span></div></td>
-        <td class="num"><strong>60%</strong></td>
+        <td style="vertical-align: middle;"><div class="bar"><span class="rag-amber" style="width: 59.3%"></span></div></td>
+        <td class="num"><strong>59%</strong></td>
         <td class="num">36%</td>
       </tr>
       <tr>
@@ -175,7 +177,7 @@
         <td>Incident handling</td>
         <td class="nowrap">Art. 21(2)(b)</td>
         <td class="c nowrap">1/3</td>
-        <td style="vertical-align: middle;"><div class="bar"><span class="rag-amber" style="width: 66.4%"></span></div></td>
+        <td style="vertical-align: middle;"><div class="bar"><span class="rag-amber" style="width: 66.3%"></span></div></td>
         <td class="num"><strong>66%</strong></td>
         <td class="num">49%</td>
       </tr>
@@ -185,9 +187,9 @@
         <td>Business continuity and crisis management</td>
         <td class="nowrap">Art. 21(2)(c)</td>
         <td class="c nowrap">1/4</td>
-        <td style="vertical-align: middle;"><div class="bar"><span class="rag-amber" style="width: 44.6%"></span></div></td>
-        <td class="num"><strong>45%</strong></td>
-        <td class="num">45%</td>
+        <td style="vertical-align: middle;"><div class="bar"><span class="rag-amber" style="width: 41.1%"></span></div></td>
+        <td class="num"><strong>41%</strong></td>
+        <td class="num">41%</td>
       </tr>
       <tr>
         <td class="c"><span class="rag rag-amber" style="margin:0"></span></td>
@@ -227,7 +229,7 @@
         <td class="c nowrap">1/3</td>
         <td style="vertical-align: middle;"><div class="bar"><span class="rag-amber" style="width: 61.7%"></span></div></td>
         <td class="num"><strong>62%</strong></td>
-        <td class="num">41%</td>
+        <td class="num">42%</td>
       </tr>
       <tr>
         <td class="c"><span class="rag rag-amber" style="margin:0"></span></td>
@@ -245,8 +247,8 @@
         <td>HR security, access control and asset management</td>
         <td class="nowrap">Art. 21(2)(i)</td>
         <td class="c nowrap">2/4</td>
-        <td style="vertical-align: middle;"><div class="bar"><span class="rag-green" style="width: 77.4%"></span></div></td>
-        <td class="num"><strong>77%</strong></td>
+        <td style="vertical-align: middle;"><div class="bar"><span class="rag-green" style="width: 77.5%"></span></div></td>
+        <td class="num"><strong>78%</strong></td>
         <td class="num">68%</td>
       </tr>
       <tr>
@@ -255,9 +257,9 @@
         <td>Multi-factor authentication and secure communications</td>
         <td class="nowrap">Art. 21(2)(j)</td>
         <td class="c nowrap">2/4</td>
-        <td style="vertical-align: middle;"><div class="bar"><span class="rag-green" style="width: 70.1%"></span></div></td>
+        <td style="vertical-align: middle;"><div class="bar"><span class="rag-green" style="width: 70.4%"></span></div></td>
         <td class="num"><strong>70%</strong></td>
-        <td class="num">59%</td>
+        <td class="num">60%</td>
       </tr>
       <tr>
         <td class="c"><span class="rag rag-red" style="margin:0"></span></td>
@@ -309,7 +311,7 @@
       <tr>
         <th>High impact</th>
         <td class="q-quick"><span class="q-title">Quick wins (8)</span>
-          <span class="small">REP-02, BCM-02, GOV-03, REP-01, REP-03, MFA-01, ACC-04, HYG-01</span></td>
+          <span class="small">REP-02, GOV-03, BCM-02, REP-01, REP-03, MFA-01, ACC-04, HYG-01</span></td>
         <td class="q-major"><span class="q-title">Major projects (5)</span>
           <span class="small">SDLC-02, SUP-02, BCM-03, EFF-01, SDLC-01</span></td>
       </tr>
@@ -335,7 +337,7 @@
       <tr>
         <td>1</td>
         <td class="nowrap"><strong>REP-02</strong><br><span class="small muted">Art. 23</span></td>
-        <td>Is there a procedure to send an early warning to the CSIRT within 24 hours?</td>
+        <td>Is there a procedure to submit an early warning to the CSIRT or, where applicable, the competent authority, without undue delay and in any event within 24 hours of becoming aware, indicating, where applicable, a suspected unlawful or malicious act or a possible cross-border impact?</td>
         <td class="nowrap"><span class="rag rag-red"></span>Critical</td>
         <td class="nowrap">Not assessed</td>
         <td class="nowrap">Low</td>
@@ -344,18 +346,8 @@
       </tr>
       <tr>
         <td>2</td>
-        <td class="nowrap"><strong>BCM-02</strong><br><span class="small muted">Art. 21(2)(c)</span></td>
-        <td>Has restoring from backup been tested in the last 12 months?</td>
-        <td class="nowrap"><span class="rag rag-red"></span>High</td>
-        <td class="nowrap">Not met</td>
-        <td class="nowrap">Low</td>
-        <td>Run and document a restore test at least once a year.</td>
-        <td></td><td></td>
-      </tr>
-      <tr>
-        <td>3</td>
         <td class="nowrap"><strong>GOV-03</strong><br><span class="small muted">Art. 20</span></td>
-        <td>Have members of the management body completed cybersecurity training?</td>
+        <td>Are members of the management body required to follow training, and do they follow it, so that they gain sufficient knowledge and skills to identify risks and assess cybersecurity risk-management practices and their impact on the services provided?</td>
         <td class="nowrap"><span class="rag rag-red"></span>High</td>
         <td class="nowrap">Not met</td>
         <td class="nowrap">Low</td>
@@ -363,9 +355,19 @@
         <td></td><td></td>
       </tr>
       <tr>
+        <td>3</td>
+        <td class="nowrap"><strong>BCM-02</strong><br><span class="small muted">Art. 21(2)(c)</span></td>
+        <td>Does business continuity include disaster recovery?</td>
+        <td class="nowrap"><span class="rag rag-red"></span>High</td>
+        <td class="nowrap">Not met</td>
+        <td class="nowrap">Low</td>
+        <td>Include disaster recovery in business continuity.</td>
+        <td></td><td></td>
+      </tr>
+      <tr>
         <td>4</td>
         <td class="nowrap"><strong>SDLC-02</strong><br><span class="small muted">Art. 21(2)(e)</span></td>
-        <td>Are systems scanned for vulnerabilities regularly?</td>
+        <td>Does that security include vulnerability disclosure?</td>
         <td class="nowrap"><span class="rag rag-red"></span>High</td>
         <td class="nowrap">Not met</td>
         <td class="nowrap">Medium</td>
@@ -375,7 +377,7 @@
       <tr>
         <td>5</td>
         <td class="nowrap"><strong>SUP-02</strong><br><span class="small muted">Art. 21(2)(d)</span></td>
-        <td>Are critical suppliers assessed for security before onboarding and periodically?</td>
+        <td>When supply-chain measures are considered, are the vulnerabilities specific to each direct supplier and service provider taken into account, and the overall quality of their products and cybersecurity practices, including their secure development procedures?</td>
         <td class="nowrap"><span class="rag rag-red"></span>High</td>
         <td class="nowrap">Not met</td>
         <td class="nowrap">Medium</td>
@@ -384,18 +386,8 @@
       </tr>
       <tr>
         <td>6</td>
-        <td class="nowrap"><strong>BCM-03</strong><br><span class="small muted">Art. 21(2)(c)</span></td>
-        <td>Is there a business continuity or disaster recovery plan for critical services?</td>
-        <td class="nowrap"><span class="rag rag-red"></span>High</td>
-        <td class="nowrap">Not met</td>
-        <td class="nowrap">High</td>
-        <td>Write a continuity plan listing critical services, recovery targets and recovery steps.</td>
-        <td></td><td></td>
-      </tr>
-      <tr>
-        <td>7</td>
         <td class="nowrap"><strong>REP-01</strong><br><span class="small muted">Art. 23</span></td>
-        <td>Is it defined what counts as a &#39;significant incident&#39; for your organisation?</td>
+        <td>Is an incident treated as significant where it has caused or is capable of causing severe operational disruption of the services or financial loss for the entity, or where it has affected or is capable of affecting other natural or legal persons by causing considerable material or non-material damage?</td>
         <td class="nowrap"><span class="rag rag-red"></span>High</td>
         <td class="nowrap">Not met</td>
         <td class="nowrap">Low</td>
@@ -403,9 +395,9 @@
         <td></td><td></td>
       </tr>
       <tr>
-        <td>8</td>
+        <td>7</td>
         <td class="nowrap"><strong>REP-03</strong><br><span class="small muted">Art. 23</span></td>
-        <td>Does the procedure cover the 72-hour notification and the one-month final report?</td>
+        <td>Does the procedure cover an incident notification within 72 hours of becoming aware, a final report not later than one month after that notification was submitted, an intermediate report on request, and, where the incident is still ongoing at that final report, a progress report and a further final report within one month of handling the incident?</td>
         <td class="nowrap"><span class="rag rag-red"></span>High</td>
         <td class="nowrap">Not assessed</td>
         <td class="nowrap">Low</td>
@@ -413,9 +405,19 @@
         <td></td><td></td>
       </tr>
       <tr>
+        <td>8</td>
+        <td class="nowrap"><strong>BCM-03</strong><br><span class="small muted">Art. 21(2)(c)</span></td>
+        <td>Do the measures include business continuity, such as backup management and disaster recovery?</td>
+        <td class="nowrap"><span class="rag rag-red"></span>High</td>
+        <td class="nowrap">Not met</td>
+        <td class="nowrap">High</td>
+        <td>Write a continuity plan listing critical services, recovery targets and recovery steps.</td>
+        <td></td><td></td>
+      </tr>
+      <tr>
         <td>9</td>
         <td class="nowrap"><strong>EFF-01</strong><br><span class="small muted">Art. 21(2)(f)</span></td>
-        <td>Are security controls tested or audited periodically (internal audit, penetration test, review)?</td>
+        <td>Are there policies and procedures to assess the effectiveness of cybersecurity risk-management measures?</td>
         <td class="nowrap"><span class="rag rag-red"></span>High</td>
         <td class="nowrap">Not met</td>
         <td class="nowrap">High</td>
@@ -425,11 +427,11 @@
       <tr>
         <td>10</td>
         <td class="nowrap"><strong>SDLC-01</strong><br><span class="small muted">Art. 21(2)(e)</span></td>
-        <td>Are security patches applied within a defined timeframe?</td>
+        <td>Does security in network and information systems acquisition, development and maintenance include vulnerability handling?</td>
         <td class="nowrap"><span class="rag rag-amber"></span>Critical</td>
         <td class="nowrap">Partially met</td>
         <td class="nowrap">Medium</td>
-        <td>Define patch timeframes (e.g. critical within 14 days) and track compliance.</td>
+        <td>Include vulnerability handling in acquisition, development and maintenance.</td>
         <td></td><td></td>
       </tr>
     </tbody>
@@ -505,37 +507,37 @@
 
   <div class="appendix">
     <h2>Appendix A. Detailed control results</h2>
-    <h3>GOV. Governance and management accountability (Art. 20): 60%</h3>
+    <h3>GOV. Governance and management accountability (Art. 20): 59%</h3>
     <table>
       <thead><tr><th style="width: 8%;">Ref</th><th style="width: 32%;">Control</th><th style="width: 8%;">Priority</th><th style="width: 13%;">Status</th><th style="width: 19%;">Evidence</th><th style="width: 20%;">Notes</th></tr></thead>
       <tbody>
         <tr>
-          <td class="nowrap">GOV-01</td>
-          <td>Has the management body formally approved the cybersecurity risk-management measures?</td>
+          <td class="nowrap">GOV-01<br><span class="small muted">Art. 20</span></td>
+          <td>Has the management body approved the cybersecurity risk-management measures taken in order to comply with Article 21?</td>
           <td class="nowrap">Critical</td>
           <td class="nowrap"><span class="rag rag-green"></span>Met</td>
           <td class="small">evidence/board-minutes-2026-03.md</td>
           <td class="small"></td>
         </tr>
         <tr>
-          <td class="nowrap">GOV-02</td>
-          <td>Does management receive regular reporting on cybersecurity risks and the status of measures?</td>
+          <td class="nowrap">GOV-02<br><span class="small muted">Art. 20</span></td>
+          <td>Does the management body oversee the implementation of those cybersecurity risk-management measures?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-amber"></span>Partially met</td>
           <td class="small"><br><span style="color: var(--red);">No evidence recorded</span></td>
           <td class="small">Ad hoc updates only, no fixed schedule</td>
         </tr>
         <tr>
-          <td class="nowrap">GOV-03</td>
-          <td>Have members of the management body completed cybersecurity training?</td>
+          <td class="nowrap">GOV-03<br><span class="small muted">Art. 20</span></td>
+          <td>Are members of the management body required to follow training, and do they follow it, so that they gain sufficient knowledge and skills to identify risks and assess cybersecurity risk-management practices and their impact on the services provided?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-red"></span>Not met</td>
           <td class="small"></td>
           <td class="small">Planned for Q1 2027</td>
         </tr>
         <tr>
-          <td class="nowrap">GOV-04</td>
-          <td>Is there a named person responsible for cybersecurity (e.g. CISO or security officer)?</td>
+          <td class="nowrap">GOV-04<br><span class="small muted">Art. 20</span></td>
+          <td>Can the management body be held liable for infringements of Article 21, without prejudice to national law on the liability of public institutions, public servants and elected or appointed officials?</td>
           <td class="nowrap">Medium</td>
           <td class="nowrap"><span class="rag rag-green"></span>Met</td>
           <td class="small">evidence/org-chart.pdf<br><span style="color: var(--red);">Evidence file not found: evidence/org-chart.pdf</span></td>
@@ -548,24 +550,24 @@
       <thead><tr><th style="width: 8%;">Ref</th><th style="width: 32%;">Control</th><th style="width: 8%;">Priority</th><th style="width: 13%;">Status</th><th style="width: 19%;">Evidence</th><th style="width: 20%;">Notes</th></tr></thead>
       <tbody>
         <tr>
-          <td class="nowrap">RISK-01</td>
-          <td>Is there a documented, approved information security policy?</td>
+          <td class="nowrap">RISK-01<br><span class="small muted">Art. 21(2)(a)</span></td>
+          <td>Are there policies on risk analysis and information system security?</td>
           <td class="nowrap">Critical</td>
           <td class="nowrap"><span class="rag rag-green"></span>Met</td>
           <td class="small">evidence/infosec-policy.md</td>
           <td class="small"></td>
         </tr>
         <tr>
-          <td class="nowrap">RISK-02</td>
-          <td>Is a cybersecurity risk assessment performed at least annually and documented?</td>
+          <td class="nowrap">RISK-02<br><span class="small muted">Art. 21(2)(a)</span></td>
+          <td>Do the measures include policies on risk analysis of the risks posed to the security of the network and information systems used for operations or for the provision of services?</td>
           <td class="nowrap">Critical</td>
           <td class="nowrap"><span class="rag rag-green"></span>Met</td>
           <td class="small">evidence/risk-register.csv</td>
           <td class="small"></td>
         </tr>
         <tr>
-          <td class="nowrap">RISK-03</td>
-          <td>Do identified risks have owners and treatment decisions (mitigate, accept, transfer, avoid)?</td>
+          <td class="nowrap">RISK-03<br><span class="small muted">Art. 21(2)(a)</span></td>
+          <td>Do the measures include policies on information system security?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-amber"></span>Partially met</td>
           <td class="small">evidence/risk-register.csv</td>
@@ -578,24 +580,24 @@
       <thead><tr><th style="width: 8%;">Ref</th><th style="width: 32%;">Control</th><th style="width: 8%;">Priority</th><th style="width: 13%;">Status</th><th style="width: 19%;">Evidence</th><th style="width: 20%;">Notes</th></tr></thead>
       <tbody>
         <tr>
-          <td class="nowrap">INC-01</td>
-          <td>Is there a documented incident response plan with roles and escalation paths?</td>
+          <td class="nowrap">INC-01<br><span class="small muted">Art. 21(2)(b)</span></td>
+          <td>Do the measures include incident handling?</td>
           <td class="nowrap">Critical</td>
           <td class="nowrap"><span class="rag rag-green"></span>Met</td>
           <td class="small">evidence/incident-response-plan.md</td>
           <td class="small"></td>
         </tr>
         <tr>
-          <td class="nowrap">INC-02</td>
-          <td>Are security events logged and monitored so incidents can be detected?</td>
+          <td class="nowrap">INC-02<br><span class="small muted">Art. 21(2)(b)</span></td>
+          <td>Is incident handling part of the measures taken to prevent or minimise the impact of incidents on recipients of the services and on other services?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-amber"></span>Partially met</td>
           <td class="small"><br><span style="color: var(--red);">No evidence recorded</span></td>
           <td class="small">M365 alerts only, servers not monitored</td>
         </tr>
         <tr>
-          <td class="nowrap">INC-03</td>
-          <td>Are incidents recorded and reviewed afterwards (lessons learned)?</td>
+          <td class="nowrap">INC-03<br><span class="small muted">Art. 21(2)(b)</span></td>
+          <td>Is incident handling included among the measures based on an all-hazards approach?</td>
           <td class="nowrap">Medium</td>
           <td class="nowrap"><span class="rag rag-amber"></span>Not met</td>
           <td class="small"></td>
@@ -603,37 +605,37 @@
         </tr>
       </tbody>
     </table>
-    <h3>BCM. Business continuity and crisis management (Art. 21(2)(c)): 45%</h3>
+    <h3>BCM. Business continuity and crisis management (Art. 21(2)(c)): 41%</h3>
     <table>
       <thead><tr><th style="width: 8%;">Ref</th><th style="width: 32%;">Control</th><th style="width: 8%;">Priority</th><th style="width: 13%;">Status</th><th style="width: 19%;">Evidence</th><th style="width: 20%;">Notes</th></tr></thead>
       <tbody>
         <tr>
-          <td class="nowrap">BCM-01</td>
-          <td>Are backups of critical data taken regularly and stored separately (offline or immutable)?</td>
+          <td class="nowrap">BCM-01<br><span class="small muted">Art. 21(2)(c)</span></td>
+          <td>Does business continuity include backup management?</td>
           <td class="nowrap">Critical</td>
           <td class="nowrap"><span class="rag rag-green"></span>Met</td>
           <td class="small">evidence/backup-report-2026-10.md</td>
           <td class="small"></td>
         </tr>
         <tr>
-          <td class="nowrap">BCM-02</td>
-          <td>Has restoring from backup been tested in the last 12 months?</td>
+          <td class="nowrap">BCM-02<br><span class="small muted">Art. 21(2)(c)</span></td>
+          <td>Does business continuity include disaster recovery?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-red"></span>Not met</td>
           <td class="small"></td>
           <td class="small">Never tested</td>
         </tr>
         <tr>
-          <td class="nowrap">BCM-03</td>
-          <td>Is there a business continuity or disaster recovery plan for critical services?</td>
+          <td class="nowrap">BCM-03<br><span class="small muted">Art. 21(2)(c)</span></td>
+          <td>Do the measures include business continuity, such as backup management and disaster recovery?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-red"></span>Not met</td>
           <td class="small"></td>
           <td class="small"></td>
         </tr>
         <tr>
-          <td class="nowrap">BCM-04</td>
-          <td>Is there a crisis management procedure, including how to communicate during a major incident?</td>
+          <td class="nowrap">BCM-04<br><span class="small muted">Art. 21(2)(c)</span></td>
+          <td>Do the measures include crisis management?</td>
           <td class="nowrap">Medium</td>
           <td class="nowrap"><span class="rag rag-amber"></span>Not met</td>
           <td class="small"></td>
@@ -646,24 +648,24 @@
       <thead><tr><th style="width: 8%;">Ref</th><th style="width: 32%;">Control</th><th style="width: 8%;">Priority</th><th style="width: 13%;">Status</th><th style="width: 19%;">Evidence</th><th style="width: 20%;">Notes</th></tr></thead>
       <tbody>
         <tr>
-          <td class="nowrap">SUP-01</td>
-          <td>Is there an inventory of suppliers and service providers with access to systems or data?</td>
+          <td class="nowrap">SUP-01<br><span class="small muted">Art. 21(2)(d)</span></td>
+          <td>Does supply chain security include security-related aspects of the relationships with direct suppliers or service providers?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-green"></span>Met</td>
           <td class="small">evidence/supplier-register.csv</td>
           <td class="small"></td>
         </tr>
         <tr>
-          <td class="nowrap">SUP-02</td>
-          <td>Are critical suppliers assessed for security before onboarding and periodically?</td>
+          <td class="nowrap">SUP-02<br><span class="small muted">Art. 21(2)(d)</span></td>
+          <td>When supply-chain measures are considered, are the vulnerabilities specific to each direct supplier and service provider taken into account, and the overall quality of their products and cybersecurity practices, including their secure development procedures?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-red"></span>Not met</td>
           <td class="small"></td>
           <td class="small"></td>
         </tr>
         <tr>
-          <td class="nowrap">SUP-03</td>
-          <td>Do supplier contracts include security requirements (e.g. incident notification, data protection)?</td>
+          <td class="nowrap">SUP-03<br><span class="small muted">Art. 21(2)(d)</span></td>
+          <td>When supply-chain measures are considered, are the results of coordinated security risk assessments of critical supply chains carried out under Article 22(1) taken into account?</td>
           <td class="nowrap">Medium</td>
           <td class="nowrap"><span class="rag rag-amber"></span>Partially met</td>
           <td class="small"><br><span style="color: var(--red);">No evidence recorded</span></td>
@@ -676,32 +678,32 @@
       <thead><tr><th style="width: 8%;">Ref</th><th style="width: 32%;">Control</th><th style="width: 8%;">Priority</th><th style="width: 13%;">Status</th><th style="width: 19%;">Evidence</th><th style="width: 20%;">Notes</th></tr></thead>
       <tbody>
         <tr>
-          <td class="nowrap">SDLC-01</td>
-          <td>Are security patches applied within a defined timeframe?</td>
+          <td class="nowrap">SDLC-01<br><span class="small muted">Art. 21(2)(e)</span></td>
+          <td>Does security in network and information systems acquisition, development and maintenance include vulnerability handling?</td>
           <td class="nowrap">Critical</td>
           <td class="nowrap"><span class="rag rag-amber"></span>Partially met</td>
           <td class="small"><br><span style="color: var(--red);">No evidence recorded</span></td>
           <td class="small">Windows auto-updates, servers patched manually</td>
         </tr>
         <tr>
-          <td class="nowrap">SDLC-02</td>
-          <td>Are systems scanned for vulnerabilities regularly?</td>
+          <td class="nowrap">SDLC-02<br><span class="small muted">Art. 21(2)(e)</span></td>
+          <td>Does that security include vulnerability disclosure?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-red"></span>Not met</td>
           <td class="small"></td>
           <td class="small"></td>
         </tr>
         <tr>
-          <td class="nowrap">SDLC-03</td>
-          <td>Are security requirements considered when buying or developing systems?</td>
+          <td class="nowrap">SDLC-03<br><span class="small muted">Art. 21(2)(e)</span></td>
+          <td>Do the measures include security in network and information systems acquisition, development and maintenance?</td>
           <td class="nowrap">Medium</td>
           <td class="nowrap"><span class="rag rag-grey"></span>N/A</td>
           <td class="small"></td>
           <td class="small">No in-house development; purchasing covered by SUP</td>
         </tr>
         <tr>
-          <td class="nowrap">SDLC-04</td>
-          <td>Is there a way for outsiders to report vulnerabilities (e.g. security.txt, disclosure policy)?</td>
+          <td class="nowrap">SDLC-04<br><span class="small muted">Art. 21(2)(e)</span></td>
+          <td>Are vulnerability handling and disclosure both included in acquisition, development and maintenance?</td>
           <td class="nowrap">Medium</td>
           <td class="nowrap"><span class="rag rag-amber"></span>Not met</td>
           <td class="small"></td>
@@ -714,16 +716,16 @@
       <thead><tr><th style="width: 8%;">Ref</th><th style="width: 32%;">Control</th><th style="width: 8%;">Priority</th><th style="width: 13%;">Status</th><th style="width: 19%;">Evidence</th><th style="width: 20%;">Notes</th></tr></thead>
       <tbody>
         <tr>
-          <td class="nowrap">EFF-01</td>
-          <td>Are security controls tested or audited periodically (internal audit, penetration test, review)?</td>
+          <td class="nowrap">EFF-01<br><span class="small muted">Art. 21(2)(f)</span></td>
+          <td>Are there policies and procedures to assess the effectiveness of cybersecurity risk-management measures?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-red"></span>Not met</td>
           <td class="small"></td>
           <td class="small"></td>
         </tr>
         <tr>
-          <td class="nowrap">EFF-02</td>
-          <td>Are security metrics or KPIs tracked (e.g. patch compliance, training completion)?</td>
+          <td class="nowrap">EFF-02<br><span class="small muted">Art. 21(2)(f)</span></td>
+          <td>Do those policies and procedures assess the effectiveness of the cybersecurity risk-management measures?</td>
           <td class="nowrap">Medium</td>
           <td class="nowrap"><span class="rag rag-amber"></span>Not met</td>
           <td class="small"></td>
@@ -736,24 +738,24 @@
       <thead><tr><th style="width: 8%;">Ref</th><th style="width: 32%;">Control</th><th style="width: 8%;">Priority</th><th style="width: 13%;">Status</th><th style="width: 19%;">Evidence</th><th style="width: 20%;">Notes</th></tr></thead>
       <tbody>
         <tr>
-          <td class="nowrap">HYG-01</td>
-          <td>Do all employees receive security awareness training at least annually?</td>
+          <td class="nowrap">HYG-01<br><span class="small muted">Art. 21(2)(g)</span></td>
+          <td>Do the measures include basic cyber hygiene practices?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-amber"></span>Partially met</td>
           <td class="small"><br><span style="color: var(--red);">No evidence recorded</span></td>
           <td class="small">Onboarding training only</td>
         </tr>
         <tr>
-          <td class="nowrap">HYG-02</td>
-          <td>Are basic hygiene controls in place (endpoint protection, secure configuration, no shared accounts)?</td>
+          <td class="nowrap">HYG-02<br><span class="small muted">Art. 21(2)(g)</span></td>
+          <td>Do the measures include cybersecurity training?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-green"></span>Met</td>
           <td class="small">https://example.com/acme/endpoint-console</td>
           <td class="small"></td>
         </tr>
         <tr>
-          <td class="nowrap">HYG-03</td>
-          <td>Are phishing simulations or similar exercises run?</td>
+          <td class="nowrap">HYG-03<br><span class="small muted">Art. 21(2)(g)</span></td>
+          <td>Do the measures include both basic cyber hygiene practices and cybersecurity training?</td>
           <td class="nowrap">Medium</td>
           <td class="nowrap"><span class="rag rag-amber"></span>Not met</td>
           <td class="small"></td>
@@ -766,24 +768,24 @@
       <thead><tr><th style="width: 8%;">Ref</th><th style="width: 32%;">Control</th><th style="width: 8%;">Priority</th><th style="width: 13%;">Status</th><th style="width: 19%;">Evidence</th><th style="width: 20%;">Notes</th></tr></thead>
       <tbody>
         <tr>
-          <td class="nowrap">CRY-01</td>
-          <td>Is there a policy defining when and how encryption must be used?</td>
+          <td class="nowrap">CRY-01<br><span class="small muted">Art. 21(2)(h)</span></td>
+          <td>Are there policies and procedures regarding the use of cryptography and, where appropriate, encryption?</td>
           <td class="nowrap">Medium</td>
           <td class="nowrap"><span class="rag rag-amber"></span>Not met</td>
           <td class="small"></td>
           <td class="small"></td>
         </tr>
         <tr>
-          <td class="nowrap">CRY-02</td>
-          <td>Are data in transit and sensitive data at rest encrypted (TLS, disk encryption)?</td>
+          <td class="nowrap">CRY-02<br><span class="small muted">Art. 21(2)(h)</span></td>
+          <td>Where appropriate, do those policies and procedures cover encryption?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-green"></span>Met</td>
           <td class="small"><br><span style="color: var(--red);">No evidence recorded</span></td>
           <td class="small">TLS everywhere, BitLocker on laptops</td>
         </tr>
         <tr>
-          <td class="nowrap">CRY-03</td>
-          <td>Are encryption keys and secrets managed securely (not hardcoded, access-controlled)?</td>
+          <td class="nowrap">CRY-03<br><span class="small muted">Art. 21(2)(h)</span></td>
+          <td>Do the policies and procedures address the use of cryptography?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-amber"></span>Partially met</td>
           <td class="small"><br><span style="color: var(--red);">No evidence recorded</span></td>
@@ -791,37 +793,37 @@
         </tr>
       </tbody>
     </table>
-    <h3>ACC. HR security, access control and asset management (Art. 21(2)(i)): 77%</h3>
+    <h3>ACC. HR security, access control and asset management (Art. 21(2)(i)): 78%</h3>
     <table>
       <thead><tr><th style="width: 8%;">Ref</th><th style="width: 32%;">Control</th><th style="width: 8%;">Priority</th><th style="width: 13%;">Status</th><th style="width: 19%;">Evidence</th><th style="width: 20%;">Notes</th></tr></thead>
       <tbody>
         <tr>
-          <td class="nowrap">ACC-01</td>
-          <td>Is there an up-to-date inventory of hardware, software and data assets?</td>
+          <td class="nowrap">ACC-01<br><span class="small muted">Art. 21(2)(i)</span></td>
+          <td>Do the measures include asset management?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-amber"></span>Partially met</td>
           <td class="small"><br><span style="color: var(--red);">No evidence recorded</span></td>
           <td class="small">Hardware only</td>
         </tr>
         <tr>
-          <td class="nowrap">ACC-02</td>
-          <td>Is access granted on a role basis and least-privilege principle?</td>
+          <td class="nowrap">ACC-02<br><span class="small muted">Art. 21(2)(i)</span></td>
+          <td>Do the measures include access control policies?</td>
           <td class="nowrap">Critical</td>
           <td class="nowrap"><span class="rag rag-green"></span>Met</td>
           <td class="small">evidence/access-control-policy.md</td>
           <td class="small"></td>
         </tr>
         <tr>
-          <td class="nowrap">ACC-03</td>
-          <td>Are joiner, mover and leaver processes defined so access is granted and removed on time?</td>
+          <td class="nowrap">ACC-03<br><span class="small muted">Art. 21(2)(i)</span></td>
+          <td>Do the measures include human resources security?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-green"></span>Met</td>
           <td class="small">evidence/access-control-policy.md</td>
           <td class="small"></td>
         </tr>
         <tr>
-          <td class="nowrap">ACC-04</td>
-          <td>Are user access rights reviewed periodically?</td>
+          <td class="nowrap">ACC-04<br><span class="small muted">Art. 21(2)(i)</span></td>
+          <td>Are human resources security, access control policies and asset management all included in the measures?</td>
           <td class="nowrap">Medium</td>
           <td class="nowrap"><span class="rag rag-amber"></span>Not met</td>
           <td class="small"></td>
@@ -834,32 +836,32 @@
       <thead><tr><th style="width: 8%;">Ref</th><th style="width: 32%;">Control</th><th style="width: 8%;">Priority</th><th style="width: 13%;">Status</th><th style="width: 19%;">Evidence</th><th style="width: 20%;">Notes</th></tr></thead>
       <tbody>
         <tr>
-          <td class="nowrap">MFA-01</td>
-          <td>Is MFA enforced for all remote access and cloud services?</td>
+          <td class="nowrap">MFA-01<br><span class="small muted">Art. 21(2)(j)</span></td>
+          <td>Where appropriate, does the entity use multi-factor authentication or continuous authentication solutions?</td>
           <td class="nowrap">Critical</td>
           <td class="nowrap"><span class="rag rag-amber"></span>Partially met</td>
           <td class="small">evidence/mfa-coverage.csv</td>
           <td class="small">ERP still without MFA</td>
         </tr>
         <tr>
-          <td class="nowrap">MFA-02</td>
-          <td>Is MFA enforced for all privileged and administrator accounts?</td>
+          <td class="nowrap">MFA-02<br><span class="small muted">Art. 21(2)(j)</span></td>
+          <td>Where appropriate, are voice, video and text communications secured?</td>
           <td class="nowrap">Critical</td>
           <td class="nowrap"><span class="rag rag-green"></span>Met</td>
           <td class="small">evidence/mfa-coverage.csv</td>
           <td class="small"></td>
         </tr>
         <tr>
-          <td class="nowrap">MFA-03</td>
-          <td>Are internal voice, video and messaging tools secured (approved tools, encryption)?</td>
+          <td class="nowrap">MFA-03<br><span class="small muted">Art. 21(2)(j)</span></td>
+          <td>Where appropriate, are emergency communication systems within the entity secured?</td>
           <td class="nowrap">Medium</td>
           <td class="nowrap"><span class="rag rag-green"></span>Met</td>
           <td class="small"><br><span style="color: var(--red);">No evidence recorded</span></td>
           <td class="small">Teams only</td>
         </tr>
         <tr>
-          <td class="nowrap">MFA-04</td>
-          <td>Is there a secured emergency communication channel if primary systems are down?</td>
+          <td class="nowrap">MFA-04<br><span class="small muted">Art. 21(2)(j)</span></td>
+          <td>Where appropriate, do the measures include multi-factor or continuous authentication, secured voice, video and text communications, and secured emergency communication systems?</td>
           <td class="nowrap">Medium</td>
           <td class="nowrap"><span class="rag rag-amber"></span>Not met</td>
           <td class="small"></td>
@@ -872,24 +874,24 @@
       <thead><tr><th style="width: 8%;">Ref</th><th style="width: 32%;">Control</th><th style="width: 8%;">Priority</th><th style="width: 13%;">Status</th><th style="width: 19%;">Evidence</th><th style="width: 20%;">Notes</th></tr></thead>
       <tbody>
         <tr>
-          <td class="nowrap">REP-01</td>
-          <td>Is it defined what counts as a &#39;significant incident&#39; for your organisation?</td>
+          <td class="nowrap">REP-01<br><span class="small muted">Art. 23</span></td>
+          <td>Is an incident treated as significant where it has caused or is capable of causing severe operational disruption of the services or financial loss for the entity, or where it has affected or is capable of affecting other natural or legal persons by causing considerable material or non-material damage?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-red"></span>Not met</td>
           <td class="small"></td>
           <td class="small"></td>
         </tr>
         <tr>
-          <td class="nowrap">REP-02</td>
-          <td>Is there a procedure to send an early warning to the CSIRT within 24 hours?</td>
+          <td class="nowrap">REP-02<br><span class="small muted">Art. 23</span></td>
+          <td>Is there a procedure to submit an early warning to the CSIRT or, where applicable, the competent authority, without undue delay and in any event within 24 hours of becoming aware, indicating, where applicable, a suspected unlawful or malicious act or a possible cross-border impact?</td>
           <td class="nowrap">Critical</td>
           <td class="nowrap"><span class="rag rag-red"></span>Not assessed</td>
           <td class="small"></td>
           <td class="small"></td>
         </tr>
         <tr>
-          <td class="nowrap">REP-03</td>
-          <td>Does the procedure cover the 72-hour notification and the one-month final report?</td>
+          <td class="nowrap">REP-03<br><span class="small muted">Art. 23</span></td>
+          <td>Does the procedure cover an incident notification within 72 hours of becoming aware, a final report not later than one month after that notification was submitted, an intermediate report on request, and, where the incident is still ongoing at that final report, a progress report and a further final report within one month of handling the incident?</td>
           <td class="nowrap">High</td>
           <td class="nowrap"><span class="rag rag-red"></span>Not assessed</td>
           <td class="small"></td>
@@ -906,7 +908,7 @@
     <p class="small muted">This report is a self-assessment and does not constitute a certification, audit opinion or legal advice. National transposition laws, implementing acts and guidance from the competent authority may impose additional or more specific requirements.</p>
 
     <h2 class="new-page">Appendix C. Threat data and weighting</h2>
-    <p>Control weights in this report use threat data of 2026-11-23: VCDB 2020-2026, ATT&amp;CK v20.1. Prevalence is the share of confirmed or suspected incident events in the VERIS Community Database (VCDB) matching each threat pattern, with mass campaigns counted once. Links between controls and threat patterns come from MITRE ATT&amp;CK mitigation relationships, plus catalogue links for patterns ATT&amp;CK does not cover (human error, insider misuse, physical loss, supplier involvement).</p>
+    <p>Control weights in this report use threat data of 2026-11-30: VCDB 2022-2026, ATT&amp;CK v20.1. Prevalence is the share of confirmed or suspected incident events in the VERIS Community Database (VCDB) matching each threat pattern, with mass campaigns counted once. Links between controls and threat patterns come from MITRE ATT&amp;CK mitigation relationships, plus catalogue links for patterns ATT&amp;CK does not cover (human error, insider misuse, physical loss, supplier involvement).</p>
 
     <h3>C.1 Sources</h3>
     <table>
@@ -914,26 +916,26 @@
       <tbody>
         <tr>
           <td>VERIS Community Database (VCDB)</td>
-          <td class="small">2020-2026, 541 events</td>
-          <td class="small nowrap">2026-11-23</td>
+          <td class="small">2022-2026, 1160 events</td>
+          <td class="small nowrap">2026-11-30</td>
           <td class="nowrap"><span class="rag rag-green"></span>Used</td>
         </tr>
         <tr>
           <td>MITRE ATT&amp;CK Enterprise</td>
           <td class="small">20.1</td>
-          <td class="small nowrap">2026-11-23</td>
+          <td class="small nowrap">2026-11-30</td>
           <td class="nowrap"><span class="rag rag-green"></span>Used</td>
         </tr>
         <tr>
           <td>CISA Known Exploited Vulnerabilities</td>
-          <td class="small">2026.11.23</td>
-          <td class="small nowrap">2026-11-23</td>
+          <td class="small">2026.11.27</td>
+          <td class="small nowrap">2026-11-30</td>
           <td class="nowrap"><span class="rag rag-green"></span>Used</td>
         </tr>
         <tr>
           <td>ENISA EU Vulnerability Database</td>
           <td class="small">n/a</td>
-          <td class="small nowrap">2026-11-23</td>
+          <td class="small nowrap">2026-11-30</td>
           <td class="nowrap"><span class="rag rag-green"></span>Used</td>
         </tr>
       </tbody>
@@ -945,57 +947,57 @@
       <thead><tr><th>Pattern</th><th class="num">Events</th><th class="num">Prevalence</th><th>ATT&amp;CK mitigations linked</th></tr></thead>
       <tbody>
         <tr>
-          <td>Human error</td>
-          <td class="num">146</td>
-          <td class="num">27.0%</td>
-          <td class="small">Catalogue links only</td>
-        </tr>
-        <tr>
-          <td>Ransomware</td>
-          <td class="num">127</td>
-          <td class="num">23.5%</td>
-          <td class="small">M1018, M1028, M1038, M1040, M1053</td>
-        </tr>
-        <tr>
           <td>Stolen or brute-forced credentials</td>
-          <td class="num">91</td>
-          <td class="num">16.8%</td>
+          <td class="num">166</td>
+          <td class="num">14.3%</td>
           <td class="small">M1013, M1015, M1017, M1018, M1026, M1027, M1032, M1036, M1051</td>
         </tr>
         <tr>
+          <td>Ransomware</td>
+          <td class="num">157</td>
+          <td class="num">13.5%</td>
+          <td class="small">M1018, M1028, M1038, M1040, M1053</td>
+        </tr>
+        <tr>
           <td>Exploitation of vulnerabilities</td>
-          <td class="num">36</td>
-          <td class="num">8.3%</td>
+          <td class="num">86</td>
+          <td class="num">9.3%</td>
           <td class="small">M1016, M1019, M1026, M1030, M1035, M1037, M1042, M1048, M1050, M1051</td>
         </tr>
         <tr>
           <td>Phishing and pretexting</td>
-          <td class="num">28</td>
-          <td class="num">5.2%</td>
+          <td class="num">71</td>
+          <td class="num">6.1%</td>
           <td class="small">M1017, M1018, M1021, M1031, M1047, M1049, M1054</td>
         </tr>
         <tr>
+          <td>Human error</td>
+          <td class="num">71</td>
+          <td class="num">6.1%</td>
+          <td class="small">Catalogue links only</td>
+        </tr>
+        <tr>
           <td>Insider misuse of privileges</td>
-          <td class="num">22</td>
-          <td class="num">4.1%</td>
+          <td class="num">50</td>
+          <td class="num">4.3%</td>
           <td class="small">Catalogue links only</td>
         </tr>
         <tr>
           <td>Physical theft or loss of assets</td>
-          <td class="num">13</td>
-          <td class="num">2.4%</td>
+          <td class="num">25</td>
+          <td class="num">2.2%</td>
           <td class="small">Catalogue links only</td>
         </tr>
         <tr>
           <td>Supplier or partner involvement</td>
-          <td class="num">3</td>
-          <td class="num">0.5%</td>
+          <td class="num">4</td>
+          <td class="num">0.3%</td>
           <td class="small">M1013, M1016, M1018, M1030, M1032, M1033, M1046, M1051</td>
         </tr>
         <tr>
           <td>Denial of service</td>
           <td class="num">2</td>
-          <td class="num">0.4%</td>
+          <td class="num">0.2%</td>
           <td class="small">M1037</td>
         </tr>
       </tbody>
@@ -1010,66 +1012,60 @@
           <td class="nowrap"><strong>ACC-02</strong></td>
           <td class="num">3</td>
           <td class="num">4.50</td>
-          <td class="small">Ransomware <span class="muted">(ATT&amp;CK M1018)</span>; Stolen or brute-forced credentials <span class="muted">(ATT&amp;CK M1018, M1026)</span>; Exploitation of vulnerabilities <span class="muted">(ATT&amp;CK M1026)</span>; Phishing and pretexting <span class="muted">(ATT&amp;CK M1018)</span>; Insider misuse of privileges <span class="muted">(catalogue)</span>; Supplier or partner involvement <span class="muted">(ATT&amp;CK M1018)</span></td>
-        </tr>
-        <tr>
-          <td class="nowrap"><strong>BCM-01</strong></td>
-          <td class="num">3</td>
-          <td class="num">4.36</td>
-          <td class="small">Human error <span class="muted">(catalogue)</span>; Ransomware <span class="muted">(ATT&amp;CK M1053)</span>; Physical theft or loss of assets <span class="muted">(catalogue)</span></td>
+          <td class="small">Stolen or brute-forced credentials <span class="muted">(ATT&amp;CK M1018, M1026)</span>; Ransomware <span class="muted">(ATT&amp;CK M1018)</span>; Exploitation of vulnerabilities <span class="muted">(ATT&amp;CK M1026)</span>; Phishing and pretexting <span class="muted">(ATT&amp;CK M1018)</span>; Insider misuse of privileges <span class="muted">(catalogue)</span>; Supplier or partner involvement <span class="muted">(ATT&amp;CK M1018)</span></td>
         </tr>
         <tr>
           <td class="nowrap"><strong>ACC-03</strong></td>
           <td class="num">2</td>
-          <td class="num">2.86</td>
-          <td class="small">Ransomware <span class="muted">(ATT&amp;CK M1018)</span>; Stolen or brute-forced credentials <span class="muted">(ATT&amp;CK M1018)</span>; Phishing and pretexting <span class="muted">(ATT&amp;CK M1018)</span>; Insider misuse of privileges <span class="muted">(catalogue)</span>; Supplier or partner involvement <span class="muted">(ATT&amp;CK M1018)</span></td>
+          <td class="num">2.81</td>
+          <td class="small">Stolen or brute-forced credentials <span class="muted">(ATT&amp;CK M1018)</span>; Ransomware <span class="muted">(ATT&amp;CK M1018)</span>; Phishing and pretexting <span class="muted">(ATT&amp;CK M1018)</span>; Insider misuse of privileges <span class="muted">(catalogue)</span>; Supplier or partner involvement <span class="muted">(ATT&amp;CK M1018)</span></td>
         </tr>
         <tr>
           <td class="nowrap"><strong>ACC-04</strong></td>
           <td class="num">1</td>
-          <td class="num">1.43</td>
-          <td class="small">Ransomware <span class="muted">(ATT&amp;CK M1018)</span>; Stolen or brute-forced credentials <span class="muted">(ATT&amp;CK M1018)</span>; Phishing and pretexting <span class="muted">(ATT&amp;CK M1018)</span>; Insider misuse of privileges <span class="muted">(catalogue)</span>; Supplier or partner involvement <span class="muted">(ATT&amp;CK M1018)</span></td>
-        </tr>
-        <tr>
-          <td class="nowrap"><strong>HYG-01</strong></td>
-          <td class="num">2</td>
-          <td class="num">2.84</td>
-          <td class="small">Human error <span class="muted">(catalogue)</span>; Stolen or brute-forced credentials <span class="muted">(ATT&amp;CK M1017)</span>; Phishing and pretexting <span class="muted">(ATT&amp;CK M1017)</span></td>
+          <td class="num">1.40</td>
+          <td class="small">Stolen or brute-forced credentials <span class="muted">(ATT&amp;CK M1018)</span>; Ransomware <span class="muted">(ATT&amp;CK M1018)</span>; Phishing and pretexting <span class="muted">(ATT&amp;CK M1018)</span>; Insider misuse of privileges <span class="muted">(catalogue)</span>; Supplier or partner involvement <span class="muted">(ATT&amp;CK M1018)</span></td>
         </tr>
         <tr>
           <td class="nowrap"><strong>HYG-02</strong></td>
           <td class="num">2</td>
-          <td class="num">2.79</td>
-          <td class="small">Ransomware <span class="muted">(ATT&amp;CK M1018, M1028, M1040)</span>; Stolen or brute-forced credentials <span class="muted">(ATT&amp;CK M1018)</span>; Phishing and pretexting <span class="muted">(ATT&amp;CK M1018, M1049)</span>; Supplier or partner involvement <span class="muted">(ATT&amp;CK M1018)</span></td>
+          <td class="num">2.72</td>
+          <td class="small">Stolen or brute-forced credentials <span class="muted">(ATT&amp;CK M1018)</span>; Ransomware <span class="muted">(ATT&amp;CK M1018, M1028, M1040)</span>; Phishing and pretexting <span class="muted">(ATT&amp;CK M1018, M1049)</span>; Supplier or partner involvement <span class="muted">(ATT&amp;CK M1018)</span></td>
+        </tr>
+        <tr>
+          <td class="nowrap"><strong>HYG-01</strong></td>
+          <td class="num">2</td>
+          <td class="num">2.55</td>
+          <td class="small">Stolen or brute-forced credentials <span class="muted">(ATT&amp;CK M1017)</span>; Phishing and pretexting <span class="muted">(ATT&amp;CK M1017)</span>; Human error <span class="muted">(catalogue)</span></td>
         </tr>
         <tr>
           <td class="nowrap"><strong>SDLC-01</strong></td>
           <td class="num">3</td>
-          <td class="num">3.66</td>
+          <td class="num">3.75</td>
           <td class="small">Stolen or brute-forced credentials <span class="muted">(ATT&amp;CK M1051)</span>; Exploitation of vulnerabilities <span class="muted">(ATT&amp;CK M1051)</span>; Supplier or partner involvement <span class="muted">(ATT&amp;CK M1051)</span></td>
         </tr>
         <tr>
           <td class="nowrap"><strong>MFA-02</strong></td>
           <td class="num">3</td>
-          <td class="num">3.66</td>
+          <td class="num">3.75</td>
           <td class="small">Stolen or brute-forced credentials <span class="muted">(ATT&amp;CK M1026, M1032)</span>; Exploitation of vulnerabilities <span class="muted">(ATT&amp;CK M1026)</span>; Supplier or partner involvement <span class="muted">(ATT&amp;CK M1032)</span></td>
         </tr>
         <tr>
-          <td class="nowrap"><strong>BCM-02</strong></td>
-          <td class="num">2</td>
-          <td class="num">2.40</td>
-          <td class="small">Ransomware <span class="muted">(ATT&amp;CK M1053)</span></td>
+          <td class="nowrap"><strong>BCM-01</strong></td>
+          <td class="num">3</td>
+          <td class="num">3.68</td>
+          <td class="small">Ransomware <span class="muted">(ATT&amp;CK M1053)</span>; Human error <span class="muted">(catalogue)</span>; Physical theft or loss of assets <span class="muted">(catalogue)</span></td>
         </tr>
         <tr>
           <td class="nowrap"><strong>GOV-03</strong></td>
           <td class="num">2</td>
-          <td class="num">2.38</td>
+          <td class="num">2.43</td>
           <td class="small">Stolen or brute-forced credentials <span class="muted">(ATT&amp;CK M1017)</span>; Phishing and pretexting <span class="muted">(ATT&amp;CK M1017)</span></td>
         </tr>
         <tr>
           <td class="nowrap"><strong>HYG-03</strong></td>
           <td class="num">1</td>
-          <td class="num">1.19</td>
+          <td class="num">1.21</td>
           <td class="small">Stolen or brute-forced credentials <span class="muted">(ATT&amp;CK M1017)</span>; Phishing and pretexting <span class="muted">(ATT&amp;CK M1017)</span></td>
         </tr>
         <tr>
@@ -1081,43 +1077,49 @@
         <tr>
           <td class="nowrap"><strong>MFA-01</strong></td>
           <td class="num">3</td>
-          <td class="num">3.45</td>
+          <td class="num">3.46</td>
           <td class="small">Stolen or brute-forced credentials <span class="muted">(ATT&amp;CK M1032)</span>; Supplier or partner involvement <span class="muted">(ATT&amp;CK M1032)</span></td>
         </tr>
         <tr>
           <td class="nowrap"><strong>CRY-03</strong></td>
           <td class="num">2</td>
-          <td class="num">2.29</td>
+          <td class="num">2.30</td>
           <td class="small">Stolen or brute-forced credentials <span class="muted">(catalogue)</span></td>
+        </tr>
+        <tr>
+          <td class="nowrap"><strong>BCM-02</strong></td>
+          <td class="num">2</td>
+          <td class="num">2.28</td>
+          <td class="small">Ransomware <span class="muted">(ATT&amp;CK M1053)</span></td>
         </tr>
         <tr>
           <td class="nowrap"><strong>SDLC-02</strong></td>
           <td class="num">2</td>
-          <td class="num">2.15</td>
+          <td class="num">2.20</td>
           <td class="small">Exploitation of vulnerabilities <span class="muted">(ATT&amp;CK M1016)</span>; Supplier or partner involvement <span class="muted">(ATT&amp;CK M1016)</span></td>
         </tr>
         <tr>
           <td class="nowrap"><strong>SDLC-04</strong></td>
           <td class="num">1</td>
-          <td class="num">1.07</td>
+          <td class="num">1.10</td>
           <td class="small">Exploitation of vulnerabilities <span class="muted">(catalogue)</span></td>
         </tr>
         <tr>
           <td class="nowrap"><strong>INC-02</strong></td>
           <td class="num">2</td>
-          <td class="num">2.09</td>
+          <td class="num">2.13</td>
           <td class="small">Phishing and pretexting <span class="muted">(ATT&amp;CK M1047)</span></td>
         </tr>
         <tr>
           <td class="nowrap"><strong>CRY-02</strong></td>
           <td class="num">2</td>
-          <td class="num">2.04</td>
+          <td class="num">2.05</td>
           <td class="small">Physical theft or loss of assets <span class="muted">(catalogue)</span></td>
         </tr>
         <tr>
           <td class="nowrap"><strong>ACC-01</strong></td>
           <td class="num">2</td>
-          <td class="num">2.04</td>
+          <td class="num">2.05</td>
           <td class="small">Physical theft or loss of assets <span class="muted">(catalogue)</span></td>
         </tr>
       </tbody>
@@ -1125,9 +1127,11 @@
     <p class="small muted">Caveats: VCDB contains publicly reported incidents, mostly from the United States and weighted toward breaches that reach the news; it is not the full Verizon DBIR dataset. CISA KEV is US-centric; ENISA EUVD gives an EU view but is newer.</p>
   </div>
 
+  <footer class="report-foot">nis2check supports a self-assessment and does not replace a certified auditor. National citations must be checked against the official text.</footer>
+
 </div>
 
-<script id="gap-register" type="application/json">"\ufeffRank,Ref,Legal reference,Domain,Control,Priority,Status,RAG,Effort,Weight,Risk reduction,Risk reduction per effort,Quadrant,Recommended action,Evidence issue,Owner,Target date,Weight rationale,Assessor notes\r\n1,REP-02,Art. 23,Incident reporting obligations,Is there a procedure to send an early warning to the CSIRT within 24 hours?,Critical,Not assessed,Red,Low,3.0,3.0,3.0,Quick win,\"Document who reports to the national CSIRT, how, and within 24 hours.\",,,,Regulatory baseline 3 (no linked threat pattern).,\r\n2,BCM-02,Art. 21(2)(c),Business continuity and crisis management,Has restoring from backup been tested in the last 12 months?,High,Not met,Red,Low,2.4,2.4,2.4,Quick win,Run and document a restore test at least once a year.,,,,Baseline 2 x 1.20 = 2.40. Counters: Ransomware 23% of incidents (ATT\u0026CK M1053).,Never tested\r\n3,GOV-03,Art. 20,Governance and management accountability,Have members of the management body completed cybersecurity training?,High,Not met,Red,Low,2.38,2.38,2.38,Quick win,Book cybersecurity awareness training for all management body members and keep attendance records.,,,,Baseline 2 x 1.19 = 2.38. Counters: Stolen or brute-forced credentials 17% of incidents (ATT\u0026CK M1017); Phishing and pretexting 5.2% of incidents (ATT\u0026CK M1017).,Planned for Q1 2027\r\n4,SDLC-02,Art. 21(2)(e),\"Secure acquisition, development and maintenance; vulnerability handling\",Are systems scanned for vulnerabilities regularly?,High,Not met,Red,Medium,2.15,2.15,1.075,Major project,Run regular vulnerability scans on internet-facing and critical systems.,,,,Baseline 2 x 1.08 = 2.15. Counters: Exploitation of vulnerabilities 8.3% of incidents (ATT\u0026CK M1016); Supplier or partner involvement 0.5% of incidents (ATT\u0026CK M1016).,\r\n5,SUP-02,Art. 21(2)(d),Supply chain security,Are critical suppliers assessed for security before onboarding and periodically?,High,Not met,Red,Medium,2.01,2.01,1.005,Major project,Send a security questionnaire to critical suppliers and record the outcome.,,,,Baseline 2 x 1.00 = 2.01. Counters: Supplier or partner involvement 0.5% of incidents (catalogue).,\r\n6,BCM-03,Art. 21(2)(c),Business continuity and crisis management,Is there a business continuity or disaster recovery plan for critical services?,High,Not met,Red,High,2.01,2.01,0.67,Major project,\"Write a continuity plan listing critical services, recovery targets and recovery steps.\",,,,Baseline 2 x 1.00 = 2.01. Counters: Denial of service 0.4% of incidents (catalogue).,\r\n7,REP-01,Art. 23,Incident reporting obligations,Is it defined what counts as a \u0027significant incident\u0027 for your organisation?,High,Not met,Red,Low,2.0,2.0,2.0,Quick win,\"Define significance criteria (impact on service, financial loss, affected users).\",,,,Regulatory baseline 2 (no linked threat pattern).,\r\n8,REP-03,Art. 23,Incident reporting obligations,Does the procedure cover the 72-hour notification and the one-month final report?,High,Not assessed,Red,Low,2.0,2.0,2.0,Quick win,\"Add the 72-hour notification and one-month final report steps, with templates.\",,,,Regulatory baseline 2 (no linked threat pattern).,\r\n9,EFF-01,Art. 21(2)(f),Assessing the effectiveness of measures,\"Are security controls tested or audited periodically (internal audit, penetration test, review)?\",High,Not met,Red,High,2.0,2.0,0.667,Major project,Plan an annual internal review or external test of key controls.,,,,Regulatory baseline 2 (no linked threat pattern).,\r\n10,SDLC-01,Art. 21(2)(e),\"Secure acquisition, development and maintenance; vulnerability handling\",Are security patches applied within a defined timeframe?,Critical,Partially met,Amber,Medium,3.66,1.83,0.915,Major project,Define patch timeframes (e.g. critical within 14 days) and track compliance.,No evidence recorded,,,Baseline 3 x 1.22 = 3.66. Counters: Stolen or brute-forced credentials 17% of incidents (ATT\u0026CK M1051); Exploitation of vulnerabilities 8.3% of incidents (ATT\u0026CK M1051); Supplier or partner involvement 0.5% of incidents (ATT\u0026CK M1051).,\"Windows auto-updates, servers patched manually\"\r\n11,MFA-01,Art. 21(2)(j),Multi-factor authentication and secure communications,Is MFA enforced for all remote access and cloud services?,Critical,Partially met,Amber,Low,3.45,1.725,1.725,Quick win,Enforce MFA in the identity provider for all users and remote access.,,,,Baseline 3 x 1.15 = 3.45. Counters: Stolen or brute-forced credentials 17% of incidents (ATT\u0026CK M1032); Supplier or partner involvement 0.5% of incidents (ATT\u0026CK M1032).,ERP still without MFA\r\n12,ACC-04,Art. 21(2)(i),\"HR security, access control and asset management\",Are user access rights reviewed periodically?,Medium,Not met,Amber,Low,1.43,1.43,1.43,Quick win,Review access rights at least twice a year and record the result.,,,,Baseline 1 x 1.43 = 1.43. Counters: Ransomware 23% of incidents (ATT\u0026CK M1018); Stolen or brute-forced credentials 17% of incidents (ATT\u0026CK M1018); Phishing and pretexting 5.2% of incidents (ATT\u0026CK M1018); Insider misuse of privileges 4.1% of incidents (catalogue); Supplier or partner involvement 0.5% of incidents (ATT\u0026CK M1018).,\r\n13,HYG-01,Art. 21(2)(g),Cyber hygiene and training,Do all employees receive security awareness training at least annually?,High,Partially met,Amber,Low,2.84,1.42,1.42,Quick win,Roll out annual awareness training and track completion per employee.,No evidence recorded,,,Baseline 2 x 1.42 = 2.84. Counters: Human error 27% of incidents (catalogue); Stolen or brute-forced credentials 17% of incidents (ATT\u0026CK M1017); Phishing and pretexting 5.2% of incidents (ATT\u0026CK M1017).,Onboarding training only\r\n14,HYG-03,Art. 21(2)(g),Cyber hygiene and training,Are phishing simulations or similar exercises run?,Medium,Not met,Amber,Low,1.19,1.19,1.19,Fill-in,Run periodic phishing simulations and follow up with targeted training.,,,,Baseline 1 x 1.19 = 1.19. Counters: Stolen or brute-forced credentials 17% of incidents (ATT\u0026CK M1017); Phishing and pretexting 5.2% of incidents (ATT\u0026CK M1017).,\r\n15,CRY-03,Art. 21(2)(h),Cryptography and encryption,\"Are encryption keys and secrets managed securely (not hardcoded, access-controlled)?\",High,Partially met,Amber,Medium,2.29,1.145,0.573,Schedule later,Move secrets into a secrets manager and restrict who can read them.,No evidence recorded,,,Baseline 2 x 1.14 = 2.29. Counters: Stolen or brute-forced credentials 17% of incidents (catalogue).,\r\n16,SDLC-04,Art. 21(2)(e),\"Secure acquisition, development and maintenance; vulnerability handling\",\"Is there a way for outsiders to report vulnerabilities (e.g. security.txt, disclosure policy)?\",Medium,Not met,Amber,Low,1.07,1.07,1.07,Fill-in,Publish a vulnerability disclosure policy and a security.txt file.,,,,Baseline 1 x 1.07 = 1.07. Counters: Exploitation of vulnerabilities 8.3% of incidents (catalogue).,\r\n17,INC-02,Art. 21(2)(b),Incident handling,Are security events logged and monitored so incidents can be detected?,High,Partially met,Amber,High,2.09,1.045,0.348,Schedule later,Centralise logs from key systems and set alerts for suspicious activity.,No evidence recorded,,,Baseline 2 x 1.04 = 2.09. Counters: Phishing and pretexting 5.2% of incidents (ATT\u0026CK M1047).,\"M365 alerts only, servers not monitored\"\r\n18,ACC-01,Art. 21(2)(i),\"HR security, access control and asset management\",\"Is there an up-to-date inventory of hardware, software and data assets?\",High,Partially met,Amber,Medium,2.04,1.02,0.51,Schedule later,Build and maintain an asset inventory with owners.,No evidence recorded,,,Baseline 2 x 1.02 = 2.04. Counters: Physical theft or loss of assets 2.4% of incidents (catalogue).,Hardware only\r\n19,GOV-02,Art. 20,Governance and management accountability,Does management receive regular reporting on cybersecurity risks and the status of measures?,High,Partially met,Amber,Low,2.0,1.0,1.0,Fill-in,Set up a recurring (at least quarterly) security status report to management.,No evidence recorded,,,Regulatory baseline 2 (no linked threat pattern).,\"Ad hoc updates only, no fixed schedule\"\r\n20,INC-03,Art. 21(2)(b),Incident handling,Are incidents recorded and reviewed afterwards (lessons learned)?,Medium,Not met,Amber,Low,1.0,1.0,1.0,Fill-in,Keep an incident log and hold a short review after each significant incident.,,,,Regulatory baseline 1 (no linked threat pattern).,\r\n21,EFF-02,Art. 21(2)(f),Assessing the effectiveness of measures,\"Are security metrics or KPIs tracked (e.g. patch compliance, training completion)?\",Medium,Not met,Amber,Low,1.0,1.0,1.0,Fill-in,Pick a few measurable security KPIs and report them to management.,,,,Regulatory baseline 1 (no linked threat pattern).,\r\n22,CRY-01,Art. 21(2)(h),Cryptography and encryption,Is there a policy defining when and how encryption must be used?,Medium,Not met,Amber,Low,1.0,1.0,1.0,Fill-in,\"Write a short cryptography policy covering data at rest, in transit and key management.\",,,,Regulatory baseline 1 (no linked threat pattern).,\r\n23,MFA-04,Art. 21(2)(j),Multi-factor authentication and secure communications,Is there a secured emergency communication channel if primary systems are down?,Medium,Not met,Amber,Low,1.0,1.0,1.0,Fill-in,Set up an out-of-band channel (e.g. separate messaging group) for emergencies.,,,,Regulatory baseline 1 (no linked threat pattern).,\r\n24,RISK-03,Art. 21(2)(a),Risk analysis and information system security policies,\"Do identified risks have owners and treatment decisions (mitigate, accept, transfer, avoid)?\",High,Partially met,Amber,Medium,2.0,1.0,0.5,Schedule later,Assign an owner and treatment decision to every risk in the register.,,,,Regulatory baseline 2 (no linked threat pattern).,\"Owners set, treatment plans incomplete\"\r\n25,BCM-04,Art. 21(2)(c),Business continuity and crisis management,\"Is there a crisis management procedure, including how to communicate during a major incident?\",Medium,Not met,Amber,Medium,1.0,1.0,0.5,Schedule later,Define a crisis team and out-of-band communication channels.,,,,Regulatory baseline 1 (no linked threat pattern).,\r\n26,SUP-03,Art. 21(2)(d),Supply chain security,\"Do supplier contracts include security requirements (e.g. incident notification, data protection)?\",Medium,Partially met,Amber,Medium,1.0,0.5,0.25,Schedule later,Add security and incident-notification clauses to contracts with critical suppliers.,No evidence recorded,,,Baseline 1 x 1.00 = 1.00. Counters: Supplier or partner involvement 0.5% of incidents (catalogue).,\"DPAs signed, no security clauses\"\r\n"</script>
+<script id="gap-register" type="application/json">"\ufeffRank,Ref,Legal reference,Domain,Control,Priority,Status,RAG,Effort,Weight,Risk reduction,Risk reduction per effort,Quadrant,Recommended action,Evidence issue,Owner,Target date,Weight rationale,Assessor notes\r\n1,REP-02,Art. 23,Incident reporting obligations,\"Is there a procedure to submit an early warning to the CSIRT or, where applicable, the competent authority, without undue delay and in any event within 24 hours of becoming aware, indicating, where applicable, a suspected unlawful or malicious act or a possible cross-border impact?\",Critical,Not assessed,Red,Low,3.0,3.0,3.0,Quick win,\"Document who reports to the national CSIRT, how, and within 24 hours.\",,,,Regulatory baseline 3 (no linked threat pattern).,\r\n2,GOV-03,Art. 20,Governance and management accountability,\"Are members of the management body required to follow training, and do they follow it, so that they gain sufficient knowledge and skills to identify risks and assess cybersecurity risk-management practices and their impact on the services provided?\",High,Not met,Red,Low,2.43,2.43,2.43,Quick win,Book cybersecurity awareness training for all management body members and keep attendance records.,,,,Baseline 2 x 1.21 = 2.43. Counters: Stolen or brute-forced credentials 14% of incidents (ATT\u0026CK M1017); Phishing and pretexting 6.1% of incidents (ATT\u0026CK M1017).,Planned for Q1 2027\r\n3,BCM-02,Art. 21(2)(c),Business continuity and crisis management,Does business continuity include disaster recovery?,High,Not met,Red,Low,2.28,2.28,2.28,Quick win,Include disaster recovery in business continuity.,,,,Baseline 2 x 1.14 = 2.28. Counters: Ransomware 14% of incidents (ATT\u0026CK M1053).,Never tested\r\n4,SDLC-02,Art. 21(2)(e),\"Secure acquisition, development and maintenance; vulnerability handling\",Does that security include vulnerability disclosure?,High,Not met,Red,Medium,2.2,2.2,1.1,Major project,Run regular vulnerability scans on internet-facing and critical systems.,,,,Baseline 2 x 1.10 = 2.20. Counters: Exploitation of vulnerabilities 9.3% of incidents (ATT\u0026CK M1016); Supplier or partner involvement 0.3% of incidents (ATT\u0026CK M1016).,\r\n5,SUP-02,Art. 21(2)(d),Supply chain security,\"When supply-chain measures are considered, are the vulnerabilities specific to each direct supplier and service provider taken into account, and the overall quality of their products and cybersecurity practices, including their secure development procedures?\",High,Not met,Red,Medium,2.01,2.01,1.005,Major project,Send a security questionnaire to critical suppliers and record the outcome.,,,,Baseline 2 x 1.00 = 2.01. Counters: Supplier or partner involvement 0.3% of incidents (catalogue).,\r\n6,REP-01,Art. 23,Incident reporting obligations,\"Is an incident treated as significant where it has caused or is capable of causing severe operational disruption of the services or financial loss for the entity, or where it has affected or is capable of affecting other natural or legal persons by causing considerable material or non-material damage?\",High,Not met,Red,Low,2.0,2.0,2.0,Quick win,\"Define significance criteria (impact on service, financial loss, affected users).\",,,,Regulatory baseline 2 (no linked threat pattern).,\r\n7,REP-03,Art. 23,Incident reporting obligations,\"Does the procedure cover an incident notification within 72 hours of becoming aware, a final report not later than one month after that notification was submitted, an intermediate report on request, and, where the incident is still ongoing at that final report, a progress report and a further final report within one month of handling the incident?\",High,Not assessed,Red,Low,2.0,2.0,2.0,Quick win,\"Add the 72-hour notification and one-month final report steps, with templates.\",,,,Regulatory baseline 2 (no linked threat pattern).,\r\n8,BCM-03,Art. 21(2)(c),Business continuity and crisis management,\"Do the measures include business continuity, such as backup management and disaster recovery?\",High,Not met,Red,High,2.0,2.0,0.667,Major project,\"Write a continuity plan listing critical services, recovery targets and recovery steps.\",,,,Baseline 2 x 1.00 = 2.00. Counters: Denial of service 0.2% of incidents (catalogue).,\r\n9,EFF-01,Art. 21(2)(f),Assessing the effectiveness of measures,Are there policies and procedures to assess the effectiveness of cybersecurity risk-management measures?,High,Not met,Red,High,2.0,2.0,0.667,Major project,Plan an annual internal review or external test of key controls.,,,,Regulatory baseline 2 (no linked threat pattern).,\r\n10,SDLC-01,Art. 21(2)(e),\"Secure acquisition, development and maintenance; vulnerability handling\",\"Does security in network and information systems acquisition, development and maintenance include vulnerability handling?\",Critical,Partially met,Amber,Medium,3.75,1.875,0.938,Major project,\"Include vulnerability handling in acquisition, development and maintenance.\",No evidence recorded,,,Baseline 3 x 1.25 = 3.75. Counters: Stolen or brute-forced credentials 14% of incidents (ATT\u0026CK M1051); Exploitation of vulnerabilities 9.3% of incidents (ATT\u0026CK M1051); Supplier or partner involvement 0.3% of incidents (ATT\u0026CK M1051).,\"Windows auto-updates, servers patched manually\"\r\n11,MFA-01,Art. 21(2)(j),Multi-factor authentication and secure communications,\"Where appropriate, does the entity use multi-factor authentication or continuous authentication solutions?\",Critical,Partially met,Amber,Low,3.46,1.73,1.73,Quick win,\"Where appropriate, use multi-factor authentication or continuous authentication.\",,,,Baseline 3 x 1.15 = 3.46. Counters: Stolen or brute-forced credentials 14% of incidents (ATT\u0026CK M1032); Supplier or partner involvement 0.3% of incidents (ATT\u0026CK M1032).,ERP still without MFA\r\n12,ACC-04,Art. 21(2)(i),\"HR security, access control and asset management\",\"Are human resources security, access control policies and asset management all included in the measures?\",Medium,Not met,Amber,Low,1.4,1.4,1.4,Quick win,\"Include human resources security, access control policies and asset management in the measures.\",,,,Baseline 1 x 1.40 = 1.40. Counters: Stolen or brute-forced credentials 14% of incidents (ATT\u0026CK M1018); Ransomware 14% of incidents (ATT\u0026CK M1018); Phishing and pretexting 6.1% of incidents (ATT\u0026CK M1018); Insider misuse of privileges 4.3% of incidents (catalogue); Supplier or partner involvement 0.3% of incidents (ATT\u0026CK M1018).,\r\n13,HYG-01,Art. 21(2)(g),Cyber hygiene and training,Do the measures include basic cyber hygiene practices?,High,Partially met,Amber,Low,2.55,1.275,1.275,Quick win,Roll out annual awareness training and track completion per employee.,No evidence recorded,,,Baseline 2 x 1.28 = 2.55. Counters: Stolen or brute-forced credentials 14% of incidents (ATT\u0026CK M1017); Phishing and pretexting 6.1% of incidents (ATT\u0026CK M1017); Human error 6.1% of incidents (catalogue).,Onboarding training only\r\n14,HYG-03,Art. 21(2)(g),Cyber hygiene and training,Do the measures include both basic cyber hygiene practices and cybersecurity training?,Medium,Not met,Amber,Low,1.21,1.21,1.21,Fill-in,Include basic cyber hygiene practices and cybersecurity training in the measures.,,,,Baseline 1 x 1.21 = 1.21. Counters: Stolen or brute-forced credentials 14% of incidents (ATT\u0026CK M1017); Phishing and pretexting 6.1% of incidents (ATT\u0026CK M1017).,\r\n15,CRY-03,Art. 21(2)(h),Cryptography and encryption,Do the policies and procedures address the use of cryptography?,High,Partially met,Amber,Medium,2.3,1.15,0.575,Schedule later,\"Adopt policies and procedures on the use of cryptography and, where appropriate, encryption.\",No evidence recorded,,,Baseline 2 x 1.15 = 2.30. Counters: Stolen or brute-forced credentials 14% of incidents (catalogue).,\r\n16,SDLC-04,Art. 21(2)(e),\"Secure acquisition, development and maintenance; vulnerability handling\",\"Are vulnerability handling and disclosure both included in acquisition, development and maintenance?\",Medium,Not met,Amber,Low,1.1,1.1,1.1,Fill-in,\"Include vulnerability disclosure in acquisition, development and maintenance.\",,,,Baseline 1 x 1.10 = 1.10. Counters: Exploitation of vulnerabilities 9.3% of incidents (catalogue).,\r\n17,INC-02,Art. 21(2)(b),Incident handling,Is incident handling part of the measures taken to prevent or minimise the impact of incidents on recipients of the services and on other services?,High,Partially met,Amber,High,2.13,1.065,0.355,Schedule later,Centralise logs from key systems and set alerts for suspicious activity.,No evidence recorded,,,Baseline 2 x 1.06 = 2.13. Counters: Phishing and pretexting 6.1% of incidents (ATT\u0026CK M1047).,\"M365 alerts only, servers not monitored\"\r\n18,ACC-01,Art. 21(2)(i),\"HR security, access control and asset management\",Do the measures include asset management?,High,Partially met,Amber,Medium,2.05,1.025,0.512,Schedule later,Build and maintain an asset inventory with owners.,No evidence recorded,,,Baseline 2 x 1.02 = 2.05. Counters: Physical theft or loss of assets 2.2% of incidents (catalogue).,Hardware only\r\n19,GOV-02,Art. 20,Governance and management accountability,Does the management body oversee the implementation of those cybersecurity risk-management measures?,High,Partially met,Amber,Low,2.0,1.0,1.0,Fill-in,Record how the management body oversees implementation of the measures.,No evidence recorded,,,Regulatory baseline 2 (no linked threat pattern).,\"Ad hoc updates only, no fixed schedule\"\r\n20,INC-03,Art. 21(2)(b),Incident handling,Is incident handling included among the measures based on an all-hazards approach?,Medium,Not met,Amber,Low,1.0,1.0,1.0,Fill-in,Keep an incident log and hold a short review after each significant incident.,,,,Regulatory baseline 1 (no linked threat pattern).,\r\n21,EFF-02,Art. 21(2)(f),Assessing the effectiveness of measures,Do those policies and procedures assess the effectiveness of the cybersecurity risk-management measures?,Medium,Not met,Amber,Low,1.0,1.0,1.0,Fill-in,Pick a few measurable security KPIs and report them to management.,,,,Regulatory baseline 1 (no linked threat pattern).,\r\n22,CRY-01,Art. 21(2)(h),Cryptography and encryption,\"Are there policies and procedures regarding the use of cryptography and, where appropriate, encryption?\",Medium,Not met,Amber,Low,1.0,1.0,1.0,Fill-in,\"Write a short cryptography policy covering data at rest, in transit and key management.\",,,,Regulatory baseline 1 (no linked threat pattern).,\r\n23,MFA-04,Art. 21(2)(j),Multi-factor authentication and secure communications,\"Where appropriate, do the measures include multi-factor or continuous authentication, secured voice, video and text communications, and secured emergency communication systems?\",Medium,Not met,Amber,Low,1.0,1.0,1.0,Fill-in,Set up an out-of-band channel (e.g. separate messaging group) for emergencies.,,,,Regulatory baseline 1 (no linked threat pattern).,\r\n24,RISK-03,Art. 21(2)(a),Risk analysis and information system security policies,Do the measures include policies on information system security?,High,Partially met,Amber,Medium,2.0,1.0,0.5,Schedule later,Assign an owner and treatment decision to every risk in the register.,,,,Regulatory baseline 2 (no linked threat pattern).,\"Owners set, treatment plans incomplete\"\r\n25,BCM-04,Art. 21(2)(c),Business continuity and crisis management,Do the measures include crisis management?,Medium,Not met,Amber,Medium,1.0,1.0,0.5,Schedule later,Define a crisis team and out-of-band communication channels.,,,,Regulatory baseline 1 (no linked threat pattern).,\r\n26,SUP-03,Art. 21(2)(d),Supply chain security,\"When supply-chain measures are considered, are the results of coordinated security risk assessments of critical supply chains carried out under Article 22(1) taken into account?\",Medium,Partially met,Amber,Medium,1.0,0.5,0.25,Schedule later,Add security and incident-notification clauses to contracts with critical suppliers.,No evidence recorded,,,Baseline 1 x 1.00 = 1.00. Counters: Supplier or partner involvement 0.3% of incidents (catalogue).,\"DPAs signed, no security clauses\"\r\n"</script>
 <script>
   document.getElementById("dl-csv").addEventListener("click", function () {
     var csv = JSON.parse(document.getElementById("gap-register").textContent);
